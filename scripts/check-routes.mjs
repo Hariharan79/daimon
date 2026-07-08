@@ -1,5 +1,7 @@
 import { spawn } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { extname, join, normalize } from "node:path";
 import { once } from "node:events";
 import { setTimeout as wait } from "node:timers/promises";
 
@@ -17,13 +19,11 @@ process.on("exit", () => {
 
 try {
   if (!(await isServerReady(origin))) {
-    server = spawn("pnpm", ["exec", "next", "start", "-p", String(port)], {
-      stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, PORT: String(port) },
-    });
-    server.stdout.on("data", (chunk) => process.stdout.write(chunk));
-    server.stderr.on("data", (chunk) => process.stderr.write(chunk));
-    await waitForServer(origin, server);
+    if (!existsSync("out/index.html")) {
+      throw new Error("out/index.html not found — run `pnpm build` (static export) first.");
+    }
+    server = serveStatic("out", port);
+    await waitForServer(origin);
   }
 
   await checkHttp(routes);
@@ -74,18 +74,55 @@ async function isServerReady(baseUrl) {
   }
 }
 
-async function waitForServer(baseUrl, child) {
+async function waitForServer(baseUrl) {
   const deadline = Date.now() + 30000;
   while (Date.now() < deadline) {
-    if (child.exitCode !== null) {
-      throw new Error(`pnpm start exited with ${child.exitCode}`);
-    }
     if (await isServerReady(baseUrl)) {
       return;
     }
     await wait(500);
   }
   throw new Error(`Timed out waiting for ${baseUrl}`);
+}
+
+function serveStatic(root, listenPort) {
+  const MIME = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".json": "application/json",
+    ".txt": "text/plain; charset=utf-8",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".ico": "image/x-icon",
+    ".woff2": "font/woff2",
+    ".woff": "font/woff",
+  };
+  const httpServer = createServer((request, response) => {
+    const path = normalize(decodeURIComponent(new URL(request.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
+    const candidates = path === "/"
+      ? [join(root, "index.html")]
+      : [join(root, path), join(root, `${path}.html`), join(root, path, "index.html")];
+    const file = candidates.find((candidate) => existsSync(candidate) && !readdirSyncSafe(candidate));
+    if (!file) {
+      response.writeHead(404).end("not found");
+      return;
+    }
+    response.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" });
+    response.end(readFileSync(file));
+  });
+  httpServer.listen(listenPort, "127.0.0.1");
+  return { kill: () => httpServer.close() };
+}
+
+function readdirSyncSafe(path) {
+  try {
+    readdirSync(path);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function ensureCdp() {
