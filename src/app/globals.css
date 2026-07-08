@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #232323;
+  --bg-scene: #333333;
+  --bg-panel: #2b2b2b;
+  --text: #ffffff;
+  --text-dim: #bbbbbb;
+  --accent: #58c4dd;
+  --accent-weak: #1c758a;
+  --stroke: #dddddd;
+  --stroke-dim: #444444;
+  --border: #444444;
+  --focus: #ffff00;
+  --warning: #fc6255;
+  --success: #83c167;
+  --why-bg: rgba(255, 255, 0, 0.08);
+  --font-scale: 1;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  font-size: calc(16px * var(--font-scale));
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-page);
+  color: var(--text);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+.font-heading,
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-page);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.why-slider {
+  height: 0.5rem;
+  cursor: pointer;
+  appearance: none;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 / 0 100% no-repeat,
+    var(--stroke-dim);
+}
+
+.why-slider::-webkit-slider-thumb {
+  height: 1.1rem;
+  width: 1.1rem;
+  appearance: none;
+  border: 2px solid var(--bg-page);
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.why-slider::-moz-range-thumb {
+  height: 1.1rem;
+  width: 1.1rem;
+  border: 2px solid var(--bg-page);
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.katex {
+  font-size: 1em;
 }
