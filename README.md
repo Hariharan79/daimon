@@ -20,6 +20,25 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Run as Mac app
+
+The Why Axis can be packaged as a local macOS `.app` with Tauri. It is intended as a personal tool you can keep in `/Applications`, not an App Store distribution.
+
+The built app lives at:
+
+```bash
+build/The Why Axis.app
+```
+
+To rebuild it:
+
+```bash
+export PATH="$HOME/.cargo/bin:$PATH"
+pnpm tauri build
+```
+
+The app is unsigned and local. On another machine, macOS Gatekeeper may require right-clicking the app and choosing **Open** the first time it launches.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
