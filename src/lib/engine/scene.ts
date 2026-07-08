@@ -82,7 +82,7 @@ export class Scene {
 }
 
 export function useScene(
-  draw: (ctx: CanvasRenderingContext2D, space: CoordinateSpace, t: number) => void,
+  draw: (ctx: CanvasRenderingContext2D, space: CoordinateSpace, t: number, dt: number) => void,
   deps: React.DependencyList,
 ): RefObject<HTMLCanvasElement | null> {
   const ref = useRef<HTMLCanvasElement | null>(null);
@@ -92,7 +92,7 @@ export function useScene(
       return;
     }
     const scene = new Scene(ref.current);
-    const off = scene.onFrame((ctx, space, t) => draw(ctx, space, t));
+    const off = scene.onFrame((ctx, space, t, dt) => draw(ctx, space, t, dt));
     scene.start();
     return () => {
       off();
