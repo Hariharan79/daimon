@@ -108,7 +108,7 @@ export const THEMES: Record<ThemeName, ThemeVars> = {
   },
   midnight: {
     "--bg-page": "#101113",
-    "--bg-scene": "#181A1D",
+    "--bg-scene": "#333333",
     "--bg-panel": "#202328",
     "--text": WHITE,
     "--text-dim": GREY_B,
@@ -124,7 +124,7 @@ export const THEMES: Record<ThemeName, ThemeVars> = {
   },
   light: {
     "--bg-page": "#F7F7F4",
-    "--bg-scene": "#FFFFFF",
+    "--bg-scene": "#333333",
     "--bg-panel": "#EFEFEA",
     "--text": "#171717",
     "--text-dim": "#555555",
@@ -140,7 +140,7 @@ export const THEMES: Record<ThemeName, ThemeVars> = {
   },
   "high-contrast": {
     "--bg-page": BLACK,
-    "--bg-scene": BLACK,
+    "--bg-scene": "#333333",
     "--bg-panel": "#111111",
     "--text": WHITE,
     "--text-dim": GREY_A,

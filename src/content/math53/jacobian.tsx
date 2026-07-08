@@ -35,7 +35,7 @@ export const jacobian: Lesson = {
         <p>
           In polar coordinates, equal changes in <Katex tex="r" /> and <Katex tex="\theta" /> do not make equal squares.
           Drag <Katex tex="r" /> outward: the angular edge gets longer, so the tiny area becomes
-          <Katex tex="r\,dr\,d\theta" />.
+          {" "}<Katex tex="r\,dr\,d\theta" />.
         </p>
       ),
     },
@@ -46,7 +46,7 @@ export const jacobian: Lesson = {
       body: (
         <p>
           Drag across the left grid to choose one tiny <Katex tex="(u,v)" /> cell. The right panel shows its image under
-          <Katex tex="T" />. As the resolution increases, the curved image cell is better approximated by the
+          {" "}<Katex tex="T" />. As the resolution increases, the curved image cell is better approximated by the
           parallelogram spanned by the two tangent vectors.
         </p>
       ),
@@ -60,8 +60,8 @@ export const jacobian: Lesson = {
           <WhyCallout>
             <p>
               Zoom in far enough and every smooth transformation looks linear. A tiny square with side lengths
-              <Katex tex="du" /> and <Katex tex="dv" /> maps to a tiny parallelogram with edge vectors
-              <Katex tex="T_u\,du" /> and <Katex tex="T_v\,dv" />. Its area is <Katex tex="|J|\,du\,dv" />.
+              {" "}<Katex tex="du" /> and <Katex tex="dv" /> maps to a tiny parallelogram with edge vectors
+              {" "}<Katex tex="T_u\,du" /> and <Katex tex="T_v\,dv" />. Its area is <Katex tex="|J|\,du\,dv" />.
             </p>
           </WhyCallout>
           <PauseAndPonder
@@ -69,7 +69,7 @@ export const jacobian: Lesson = {
             answer={
               <p>
                 The parallelogram collapses to area <Katex tex="0" />, so the determinant must be
-                <Katex tex="0" />. That is exactly what a zero Jacobian signals.
+                {" "}<Katex tex="0" />. That is exactly what a zero Jacobian signals.
               </p>
             }
           />
@@ -87,7 +87,7 @@ export const jacobian: Lesson = {
           <RigorBlock>
             <p>
               The columns of the derivative matrix are <Katex tex="T_u=\langle x_u,y_u\rangle" /> and
-              <Katex tex="T_v=\langle x_v,y_v\rangle" />. The determinant measures the signed area of the
+              {" "}<Katex tex="T_v=\langle x_v,y_v\rangle" />. The determinant measures the signed area of the
               parallelogram they span. The absolute value keeps area positive while preserving the local stretch.
             </p>
           </RigorBlock>

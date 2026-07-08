@@ -37,7 +37,7 @@ export const springs: Lesson = {
       body: (
         <p>
           Move <Katex tex="m" />, <Katex tex="k" />, and <Katex tex="c" />. Watch the physical spring, the graph of
-          <Katex tex="x(t)" />, the discriminant map, and the complex roots move together. Underdamped, critical, and
+          {" "}<Katex tex="x(t)" />, the discriminant map, and the complex roots move together. Underdamped, critical, and
           overdamped are not separate recipes; they are regions of one picture.
         </p>
       ),
@@ -74,9 +74,9 @@ export const springs: Lesson = {
           <RigorBlock>
             <p>
               If <Katex tex="\Delta<0" />, the roots are <Katex tex="\alpha\pm \beta i" />, so
-              <Katex tex="x(t)" /> carries the envelope <Katex tex="e^{\alpha t}" /> and a sinusoidal projection. If
-              <Katex tex="\Delta>0" />, both roots are real and the solution is a sum of two exponentials. If
-              <Katex tex="\Delta=0" />, one root repeats and the second basis function is <Katex tex="t e^{rt}" />.
+              {" "}<Katex tex="x(t)" /> carries the envelope <Katex tex="e^{\alpha t}" /> and a sinusoidal projection. If
+              {" "}<Katex tex="\Delta>0" />, both roots are real and the solution is a sum of two exponentials. If
+              {" "}<Katex tex="\Delta=0" />, one root repeats and the second basis function is <Katex tex="t e^{rt}" />.
             </p>
           </RigorBlock>
         </>

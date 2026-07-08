@@ -37,7 +37,7 @@ export const integratingFactor: Lesson = {
       body: (
         <p>
           Many first-order models can be rearranged as <Katex tex="y'+p(x)y=q(x)" />. The annoyance is the
-          <Katex tex="p(x)y" /> term: it couples the unknown function back into its own rate.
+          {" "}<Katex tex="p(x)y" /> term: it couples the unknown function back into its own rate.
         </p>
       ),
     },
@@ -50,7 +50,7 @@ export const integratingFactor: Lesson = {
           <WhyCallout>
             <p>
               The integrating factor <Katex tex="\mu" /> is not guessed forward. It is chosen backward so that
-              <Katex tex="\mu y'+\mu p y" /> becomes the product-rule expansion of <Katex tex="(\mu y)'" />.
+              {" "}<Katex tex="\mu y'+\mu p y" /> becomes the product-rule expansion of <Katex tex="(\mu y)'" />.
             </p>
           </WhyCallout>
           <PauseAndPonder
@@ -73,7 +73,7 @@ export const integratingFactor: Lesson = {
             <p>
               Multiplying the original equation by <Katex tex="\mu" /> gives <Katex tex="\mu y'+\mu p y=\mu q" />.
               Choose <Katex tex="\mu" /> so <Katex tex="\mu p=\mu'" />. Then the left side is exactly
-              <Katex tex="\mu y'+\mu' y" />, which is <Katex tex="(\mu y)'" />.
+              {" "}<Katex tex="\mu y'+\mu' y" />, which is <Katex tex="(\mu y)'" />.
             </p>
           </RigorBlock>
         </>
@@ -97,7 +97,7 @@ export const integratingFactor: Lesson = {
       body: (
         <p>
           The integrating factor is reverse-engineered product-rule bookkeeping. You multiply by the one
-          <Katex tex="\mu" /> that turns a scattered left side into one derivative.
+          {" "}<Katex tex="\mu" /> that turns a scattered left side into one derivative.
         </p>
       ),
     },

@@ -36,7 +36,7 @@ export const eigenPortraits: Lesson = {
       body: (
         <p>
           Let <Katex tex="x_1=y" /> and <Katex tex="x_2=y'" />. Then a single equation involving
-          <Katex tex="y''" /> turns into two first-order instructions. This is why systems are not a new subject so
+          {" "}<Katex tex="y''" /> turns into two first-order instructions. This is why systems are not a new subject so
           much as a new coordinate system for the old one.
         </p>
       ),
@@ -63,7 +63,7 @@ export const eigenPortraits: Lesson = {
             <p>
               An eigenvector is a direction that <Katex tex="A" /> does not rotate. Start exactly on that line and the
               velocity points along the same line, so the solution stays straight forever and only scales like
-              <Katex tex="e^{\lambda t}" />.
+              {" "}<Katex tex="e^{\lambda t}" />.
             </p>
           </WhyCallout>
           <PauseAndPonder
@@ -85,9 +85,9 @@ export const eigenPortraits: Lesson = {
           <RigorBlock>
             <p>
               Substituting <Katex tex="\mathbf{x}=\mathbf{v}e^{\lambda t}" /> gives
-              <Katex tex="\lambda\mathbf{v}e^{\lambda t}=A\mathbf{v}e^{\lambda t}" />. Since the exponential factor
+              {" "}<Katex tex="\lambda\mathbf{v}e^{\lambda t}=A\mathbf{v}e^{\lambda t}" />. Since the exponential factor
               is never zero, the differential equation reduces to the linear algebra condition
-              <Katex tex="A\mathbf{v}=\lambda\mathbf{v}" />.
+              {" "}<Katex tex="A\mathbf{v}=\lambda\mathbf{v}" />.
             </p>
           </RigorBlock>
         </>

@@ -58,8 +58,8 @@ export function ProductRuleReverse({ active }: SceneProps) {
   return (
     <div className="grid gap-3 p-3">
       <div className="relative h-[340px] overflow-hidden bg-[var(--bg-scene)]">
-        <div className="absolute left-5 top-5 font-mono text-xs text-[var(--text-dim)]">reverse-engineer the product rule</div>
-        <div className="absolute left-1/2 top-[18%] flex -translate-x-1/2 items-center gap-2 text-3xl">
+        <div className="absolute left-5 top-5 font-mono text-xs text-[#DDDDDD]">reverse-engineer the product rule</div>
+        <div className="absolute left-1/2 top-[18%] flex -translate-x-1/2 items-center gap-2 text-3xl text-white">
           <Katex tex="y'+" />
           <span className="rounded bg-[rgba(88,196,221,0.18)] px-1 text-[var(--accent)]">
             <Katex tex="p(x)y" />
@@ -76,15 +76,15 @@ export function ProductRuleReverse({ active }: SceneProps) {
         <MorphToken tex="\mu p y" x0={57} y0={82} x1={58} y1={68} progress={progress} color="#83C167" />
 
         <div
-          className="absolute left-1/2 top-[79%] flex -translate-x-1/2 items-center gap-2 rounded border px-4 py-3 text-2xl transition"
+          className="absolute left-1/2 top-[79%] flex -translate-x-1/2 items-center gap-2 rounded border px-4 py-3 text-2xl text-white transition"
           style={{
-            borderColor: flash ? "#FFFF00" : "var(--border)",
+            borderColor: flash ? "#FFFF00" : "#444444",
             background: flash ? "rgba(255,255,0,0.1)" : "rgba(43,43,43,0.78)",
             opacity: smooth(Math.max(0, (progress - 0.45) / 0.35)),
           }}
         >
           <Katex tex="\mu'=\mu p" />
-          <span className="text-[var(--text-dim)]">so</span>
+          <span className="text-[#DDDDDD]">so</span>
           <Katex tex="\mu=e^{\int p(x)\,dx}" />
         </div>
       </div>

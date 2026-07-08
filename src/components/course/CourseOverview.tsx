@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getCourse, lessonKey } from "@/content/courses";
 import type { CourseId } from "@/content/types";
+import { LessonTitle } from "@/components/layout/LessonTitle";
 import { useProgressStore } from "@/state/progress";
 
 export function CourseOverview({ courseId }: { courseId: CourseId }) {
@@ -38,7 +39,9 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
               <div className="font-mono text-2xl text-[var(--course-accent)]">{String(lesson.order).padStart(2, "0")}</div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-heading text-2xl text-[var(--text)]">{lesson.title}</h2>
+                  <h2 className="font-heading text-2xl text-[var(--text)]">
+                    <LessonTitle lesson={lesson} />
+                  </h2>
                   {lesson.marquee ? <span className="text-[var(--focus)]">⭐</span> : null}
                 </div>
                 <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--text-dim)]">{lesson.tagline}</p>

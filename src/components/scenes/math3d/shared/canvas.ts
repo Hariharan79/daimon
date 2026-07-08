@@ -57,14 +57,16 @@ export function inPanel(panel: Panel, p: Pt): boolean {
   return p.x >= panel.x && p.x <= panel.x + panel.w && p.y >= panel.y && p.y <= panel.y + panel.h;
 }
 
-export function drawPanel(ctx: CanvasRenderingContext2D, panel: Panel, title: string): void {
+export function drawPanel(ctx: CanvasRenderingContext2D, panel: Panel, title?: string): void {
   ctx.save();
   ctx.strokeStyle = sceneColors.greyDim;
   ctx.lineWidth = 1;
   ctx.strokeRect(panel.x, panel.y, panel.w, panel.h);
-  ctx.font = "13px var(--font-mono)";
-  ctx.fillStyle = sceneColors.white;
-  ctx.fillText(title, panel.x, panel.y - 12);
+  if (title) {
+    ctx.font = "13px var(--font-mono)";
+    ctx.fillStyle = sceneColors.white;
+    ctx.fillText(title, panel.x, panel.y - 12);
+  }
   ctx.restore();
 }
 
@@ -89,7 +91,49 @@ export function drawAxes(ctx: CanvasRenderingContext2D, panel: Panel, xRange: [n
   ctx.restore();
 }
 
-export function drawReadout(ctx: CanvasRenderingContext2D, lines: string[], x = 16, y = 16): void {
+export function drawReadoutPanel(ctx: CanvasRenderingContext2D, lines: string[], x = 12, y = 12): void {
+  const padding = 12;
+  const lineHeight = 20;
+  ctx.save();
+  ctx.font = "13px var(--font-mono)";
+  ctx.textBaseline = "top";
+  const width = Math.max(...lines.map((line) => ctx.measureText(line).width), 0) + padding * 2;
+  const height = Math.max(lineHeight, lines.length * lineHeight) + padding * 2 - 4;
+  ctx.fillStyle = "rgba(43, 43, 43, 0.82)";
+  ctx.fillRect(x, y, width, height);
+  ctx.strokeStyle = "rgba(221, 221, 221, 0.22)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, y + 0.5, width - 1, height - 1);
+  ctx.fillStyle = sceneColors.white;
+  lines.forEach((line, index) => ctx.fillText(line, x + padding, y + padding + index * lineHeight));
+  ctx.restore();
+}
+
+export function drawCaption(ctx: CanvasRenderingContext2D, text: string, position: "top" | "bottom" = "top"): void {
+  const paddingX = 12;
+  const paddingY = 7;
+  ctx.save();
+  ctx.font = "13px var(--font-mono)";
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "center";
+  const width = ctx.measureText(text).width + paddingX * 2;
+  const height = 28;
+  const x = ctx.canvas.clientWidth / 2 - width / 2;
+  const y = position === "top" ? 12 : ctx.canvas.clientHeight - height - 12;
+  ctx.fillStyle = "rgba(43, 43, 43, 0.82)";
+  ctx.fillRect(x, y, width, height);
+  ctx.strokeStyle = "rgba(221, 221, 221, 0.22)";
+  ctx.strokeRect(x + 0.5, y + 0.5, width - 1, height - 1);
+  ctx.fillStyle = sceneColors.white;
+  ctx.fillText(text, ctx.canvas.clientWidth / 2, y + paddingY + 7);
+  ctx.restore();
+}
+
+export function drawReadout(ctx: CanvasRenderingContext2D, lines: string[], x = 12, y = 12): void {
+  drawReadoutPanel(ctx, lines, x, y);
+}
+
+export function drawInlineReadout(ctx: CanvasRenderingContext2D, lines: string[], x = 16, y = 16): void {
   ctx.save();
   ctx.font = "13px var(--font-mono)";
   ctx.textBaseline = "top";

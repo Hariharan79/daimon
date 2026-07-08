@@ -32,7 +32,7 @@ export const gradient: Lesson = {
       sceneId: "dial",
       body: (
         <p>
-          Drag the yellow arrow around the point or press play. The graph on the right plots <Katex tex="D_{\mathbf u}f" />
+          Drag the yellow arrow around the point or press play. The graph on the right plots <Katex tex="D_{\mathbf u}f" />{" "}
           against the angle. Its peak lines up when the yellow direction matches the blue gradient arrow.
         </p>
       ),
@@ -47,7 +47,7 @@ export const gradient: Lesson = {
             <p>
               Since <Katex tex="D_{\mathbf u}f=\nabla f\cdot \mathbf u" /> and <Katex tex="|\mathbf u|=1" />, every
               directional derivative equals <Katex tex="|\nabla f|\cos\theta" />. The largest possible value happens at
-              <Katex tex="\theta=0" />, when the direction points exactly along <Katex tex="\nabla f" />.
+              {" "}<Katex tex="\theta=0" />, when the direction points exactly along <Katex tex="\nabla f" />.
             </p>
           </WhyCallout>
           <PauseAndPonder
@@ -81,8 +81,8 @@ export const gradient: Lesson = {
               The vector <Katex tex="\nabla f=\langle f_x,f_y\rangle" /> packages the two partial derivatives. Dotting
               it with a unit direction <Katex tex="\mathbf u" /> measures the component of <Katex tex="\nabla f" /> in
               that direction. Because <Katex tex="\cos\theta\le 1" />, no direction can beat
-              <Katex tex="|\nabla f|" />, and equality occurs only when <Katex tex="\mathbf u" /> aligns with
-              <Katex tex="\nabla f" />.
+              {" "}<Katex tex="|\nabla f|" />, and equality occurs only when <Katex tex="\mathbf u" /> aligns with
+              {" "}<Katex tex="\nabla f" />.
             </p>
           </RigorBlock>
         </>

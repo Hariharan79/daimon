@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Line, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
@@ -19,6 +19,11 @@ const options: Array<{ label: string; value: Preset }> = [
   { label: "Saddle", value: "saddle" },
   { label: "Ripple", value: "ripple" },
 ];
+
+function canUseWebGL(): boolean {
+  const canvas = document.createElement("canvas");
+  return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
+}
 
 function fieldFor(preset: Preset): ScalarField {
   if (preset === "saddle") return (x, y) => 0.28 * (x * x - y * y);
@@ -113,22 +118,40 @@ function SceneGroup({ f, a, b, active }: { f: ScalarField; a: number; b: number;
   );
 }
 
+function WebGLFallback() {
+  return (
+    <div className="flex h-full items-center justify-center bg-[var(--bg-scene)] px-6 text-center font-mono text-sm leading-6 text-[#DDDDDD]">
+      Surface preview requires WebGL. Use the sliders below to inspect the derivative readout.
+    </div>
+  );
+}
+
 export function SurfaceSlicer({ active }: SceneProps) {
   const [preset, setPreset] = useState<Preset>("paraboloid");
   const [a, setA] = useState(0.8);
   const [b, setB] = useState(-0.7);
+  const [hasWebGL, setHasWebGL] = useState(false);
   const f = useMemo(() => fieldFor(preset), [preset]);
   const grad = numericGradient(f, a, b);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setHasWebGL(canUseWebGL()));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   return (
     <div className="grid gap-3 p-3">
       <div className="h-[360px] overflow-hidden bg-[var(--bg-scene)]">
-        <Canvas camera={{ position: [5.5, 4.2, 6.2], fov: 45 }} gl={{ antialias: true }}>
-          <ambientLight intensity={0.65} />
-          <directionalLight position={[5, 8, 4]} intensity={1.4} />
-          <SceneGroup f={f} a={a} b={b} active={active} />
-          <OrbitControls enablePan={false} enableDamping dampingFactor={0.08} />
-        </Canvas>
+        {hasWebGL ? (
+          <Canvas camera={{ position: [5.5, 4.2, 6.2], fov: 45 }} gl={{ antialias: true }}>
+            <ambientLight intensity={0.65} />
+            <directionalLight position={[5, 8, 4]} intensity={1.4} />
+            <SceneGroup f={f} a={a} b={b} active={active} />
+            <OrbitControls enablePan={false} enableDamping dampingFactor={0.08} />
+          </Canvas>
+        ) : (
+          <WebGLFallback />
+        )}
       </div>
       <SegmentedControl label="Surface" value={preset} options={options} onChange={setPreset} />
       <div className="grid gap-3 sm:grid-cols-2">

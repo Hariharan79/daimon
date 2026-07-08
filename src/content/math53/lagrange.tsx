@@ -33,7 +33,7 @@ export const lagrange: Lesson = {
       body: (
         <p>
           Drag the yellow point. The blue curve is <Katex tex="g(x,y)=c" />, and the bright contour is the level curve of
-          <Katex tex="f" /> through your point. Most of the time that contour crosses the constraint, but at the best
+          {" "}<Katex tex="f" /> through your point. Most of the time that contour crosses the constraint, but at the best
           and worst points it only kisses it.
         </p>
       ),
@@ -47,7 +47,7 @@ export const lagrange: Lesson = {
           <WhyCallout>
             <p>
               If the level curve of <Katex tex="f" /> crosses the constraint, then sliding a little one way along
-              <Katex tex="g=c" /> reaches a nearby contour with a larger or smaller value. At an optimum, there is no
+              {" "}<Katex tex="g=c" /> reaches a nearby contour with a larger or smaller value. At an optimum, there is no
               such legal slide. The two curves must be tangent.
             </p>
           </WhyCallout>
@@ -75,9 +75,9 @@ export const lagrange: Lesson = {
           <RigorBlock>
             <p>
               The tangent direction <Katex tex="\mathbf t" /> to the constraint satisfies
-              <Katex tex="\nabla g\cdot\mathbf t=0" />. At a constrained optimum, the derivative of
-              <Katex tex="f" /> in that same allowed direction must also vanish, so
-              <Katex tex="\nabla f\cdot\mathbf t=0" />. In the plane, two nonzero vectors perpendicular to the same
+              {" "}<Katex tex="\nabla g\cdot\mathbf t=0" />. At a constrained optimum, the derivative of
+              {" "}<Katex tex="f" /> in that same allowed direction must also vanish, so
+              {" "}<Katex tex="\nabla f\cdot\mathbf t=0" />. In the plane, two nonzero vectors perpendicular to the same
               tangent line must be parallel, so <Katex tex="\nabla f=\lambda\nabla g" />.
             </p>
           </RigorBlock>
@@ -103,7 +103,7 @@ export const lagrange: Lesson = {
       body: (
         <p>
           Constrained optima are kissing moments: the level curve of <Katex tex="f" /> becomes tangent to the constraint
-          <Katex tex="g=c" />, which is the geometric content of <Katex tex="\nabla f=\lambda\nabla g" />. Next, tiny
+          {" "}<Katex tex="g=c" />, which is the geometric content of <Katex tex="\nabla f=\lambda\nabla g" />. Next, tiny
           constrained pieces become tiny area pieces.
         </p>
       ),

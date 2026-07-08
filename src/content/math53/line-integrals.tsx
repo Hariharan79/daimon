@@ -33,7 +33,7 @@ export const lineIntegrals: Lesson = {
       body: (
         <p>
           Drag the yellow handle to bend the path. The white dot walks along it. The green vector is the component of
-          <Katex tex="\mathbf F" /> along the path; the grey component is perpendicular and fades because it contributes
+          {" "}<Katex tex="\mathbf F" /> along the path; the grey component is perpendicular and fades because it contributes
           no work.
         </p>
       ),

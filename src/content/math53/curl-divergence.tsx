@@ -53,7 +53,7 @@ export const curlDivergence: Lesson = {
             question={<p>Can a field have zero divergence and still move things in circles?</p>}
             answer={
               <p>
-                Yes. A vortex can rotate without creating or destroying area locally, so <Katex tex="\operatorname{div}\mathbf F" />
+                Yes. A vortex can rotate without creating or destroying area locally, so <Katex tex="\operatorname{div}\mathbf F" />{" "}
                 can be <Katex tex="0" /> while <Katex tex="\operatorname{curl}\mathbf F" /> is not.
               </p>
             }

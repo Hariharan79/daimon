@@ -34,7 +34,7 @@ export const resonance: Lesson = {
       body: (
         <p>
           Move the forcing frequency <Katex tex="\omega" /> and the damping <Katex tex="c" />. Each tried
-          <Katex tex="\omega" /> leaves a dot on the amplitude curve. Low damping makes a sharp peak near the natural
+          {" "}<Katex tex="\omega" /> leaves a dot on the amplitude curve. Low damping makes a sharp peak near the natural
           frequency <Katex tex="\omega_0" />; high damping spreads the peak into a broad hill.
         </p>
       ),
@@ -72,7 +72,7 @@ export const resonance: Lesson = {
             <p>
               With <Katex tex="c=0" /> and <Katex tex="\omega=\omega_0" />, the forcing term sits inside the
               homogeneous solution space. The particular solution must be nudged to
-              <Katex tex="t\sin(\omega_0 t)" /> or <Katex tex="t\cos(\omega_0 t)" />, so the envelope grows without a
+              {" "}<Katex tex="t\sin(\omega_0 t)" /> or <Katex tex="t\cos(\omega_0 t)" />, so the envelope grows without a
               bound in the ideal equation.
             </p>
           </RigorBlock>

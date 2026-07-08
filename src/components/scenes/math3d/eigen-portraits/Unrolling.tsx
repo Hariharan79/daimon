@@ -6,7 +6,7 @@ import type { SceneProps } from "@/content/types";
 import { useScene } from "@/lib/engine/scene";
 import type { CoordinateSpace } from "@/lib/engine/space";
 import { useSettingsStore } from "@/state/settings";
-import { clear, drawArrowPx, drawPanel, drawReadout, sceneColors, type Panel } from "../shared/canvas";
+import { clear, drawArrowPx, drawCaption, drawPanel, drawReadoutPanel, sceneColors, type Panel } from "../shared/canvas";
 
 export function Unrolling({ active }: SceneProps) {
   const [b, setB] = useState(0.8);
@@ -23,8 +23,9 @@ export function Unrolling({ active }: SceneProps) {
       const left: Panel = { x: 34, y: 66, w: w * 0.36, h: h * 0.52 };
       const right: Panel = { x: w * 0.58, y: 66, w: w * 0.34, h: h * 0.52 };
       const p = reduced || !active ? 1 : Math.min(1, ((time * speed) % 3) / 2.2);
-      drawPanel(ctx, left, "one second-order equation");
-      drawPanel(ctx, right, "two first-order equations");
+      drawCaption(ctx, "second order -> first order system", "bottom");
+      drawPanel(ctx, left);
+      drawPanel(ctx, right);
       ctx.save();
       ctx.font = "22px var(--font-mono)";
       ctx.fillStyle = sceneColors.white;
@@ -38,7 +39,7 @@ export function Unrolling({ active }: SceneProps) {
       ctx.globalAlpha = 1;
       drawArrowPx(ctx, { x: left.x + left.w + 18, y: left.y + left.h * 0.5 }, { x: right.x - 18, y: right.y + right.h * 0.5 }, sceneColors.yellow, 3);
       ctx.restore();
-      drawReadout(ctx, [`A = [[0, 1], [-c, -b]]`, `trace = ${(-b).toFixed(2)}`, `det = ${c.toFixed(2)}`]);
+      drawReadoutPanel(ctx, [`A = [[0, 1], [-c, -b]]`, `trace = ${(-b).toFixed(2)}`, `det = ${c.toFixed(2)}`]);
     },
     [active, b, c, matrixLines, reduced, speed],
   );

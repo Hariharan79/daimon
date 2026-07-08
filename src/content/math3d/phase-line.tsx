@@ -77,7 +77,7 @@ export const phaseLine: Lesson = {
           <RigorBlock>
             <p>
               For <Katex tex="0<y<M" />, both factors <Katex tex="y" /> and <Katex tex="1-y/M" /> are positive, so
-              <Katex tex="y'>0" />. For <Katex tex="y>M" />, the second factor is negative, so <Katex tex="y'<0" />.
+              {" "}<Katex tex="y'>0" />. For <Katex tex="y>M" />, the second factor is negative, so <Katex tex="y'<0" />.
               That sign change makes <Katex tex="M" /> stable.
             </p>
           </RigorBlock>

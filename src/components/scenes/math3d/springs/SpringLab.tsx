@@ -9,9 +9,10 @@ import { useSettingsStore } from "@/state/settings";
 import {
   clear,
   drawAxes,
+  drawCaption,
   drawCurve,
   drawPanel,
-  drawReadout,
+  drawReadoutPanel,
   panelPoint,
   sceneColors,
   type Panel,
@@ -113,7 +114,8 @@ export function SpringLab({ active }: SceneProps) {
       const rest = spring.y + spring.h * 0.56;
       const massY = rest + x * 62;
 
-      drawPanel(ctx, spring, "mass-spring-damper");
+      drawCaption(ctx, "motion, graph, and roots", "bottom");
+      drawPanel(ctx, spring);
       ctx.save();
       ctx.strokeStyle = sceneColors.grey;
       ctx.lineWidth = 5;
@@ -135,7 +137,7 @@ export function SpringLab({ active }: SceneProps) {
       ctx.stroke();
       ctx.restore();
 
-      drawPanel(ctx, graph, "x(t) draws with the motion");
+      drawPanel(ctx, graph);
       drawAxes(ctx, graph, tRange, xRange);
       drawCurve(ctx, graph, curve, tRange, xRange, sceneColors.blue, 3);
       const marker = panelPoint(graph, t, springPosition(t, params), tRange, xRange);
@@ -146,7 +148,7 @@ export function SpringLab({ active }: SceneProps) {
 
       drawComplexPlane(ctx, plane, roots[0], { reRange: rootRe, imRange: rootIm, title: "roots of mr²+cr+k" });
       drawDiscriminantMap(ctx, disc, m, k, c);
-      drawReadout(ctx, [
+      drawReadoutPanel(ctx, [
         `m = ${m.toFixed(2)}`,
         `k = ${k.toFixed(2)}`,
         `c = ${c.toFixed(2)}`,

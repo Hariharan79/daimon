@@ -76,7 +76,7 @@ export const parametricCurves: Lesson = {
         <p>
           Polar coordinates trade square grid cells for wedge cells. Drag <Katex tex="r" /> outward: the angle width
           stays the same, but the outer arc gets longer. That one visual fact is why polar area carries an extra
-          <Katex tex="r" />.
+          {" "}<Katex tex="r" />.
         </p>
       ),
     },
@@ -90,7 +90,7 @@ export const parametricCurves: Lesson = {
           <WriteOnEquation tex="dA = r\,dr\,d\theta" />
           <RigorBlock>
             <p>
-              For a small wedge, the radial thickness is <Katex tex="dr" />. The arc length at radius <Katex tex="r" />
+              For a small wedge, the radial thickness is <Katex tex="dr" />. The arc length at radius <Katex tex="r" />{" "}
               is <Katex tex="r\,d\theta" /> because arc length equals radius times angle. Multiplying the two tiny side
               lengths gives <Katex tex="\Delta A \approx r\,dr\,d\theta" />, and the approximation becomes exact in the
               limit.

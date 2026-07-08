@@ -70,7 +70,7 @@ export const slopeFields: Lesson = {
       body: (
         <p>
           Euler&apos;s method literalizes the picture. Start at the point, follow the current tangent for a short step
-          <Katex tex="h" />, ask for the new slope, and repeat. Shrink <Katex tex="h" /> and the polygon shadows the
+          {" "}<Katex tex="h" />, ask for the new slope, and repeat. Shrink <Katex tex="h" /> and the polygon shadows the
           smooth solution more closely.
         </p>
       ),
@@ -86,8 +86,8 @@ export const slopeFields: Lesson = {
           <RigorBlock>
             <p>
               The update is the tangent-line approximation at <Katex tex="(x_n,y_n)" />. Over one short interval,
-              <Katex tex="y(x_n+h)\approx y_n+h y'(x_n)" />, and the differential equation replaces
-              <Katex tex="y'(x_n)" /> with <Katex tex="f(x_n,y_n)" />.
+              {" "}<Katex tex="y(x_n+h)\approx y_n+h y'(x_n)" />, and the differential equation replaces
+              {" "}<Katex tex="y'(x_n)" /> with <Katex tex="f(x_n,y_n)" />.
             </p>
           </RigorBlock>
         </>

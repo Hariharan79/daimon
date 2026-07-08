@@ -51,8 +51,8 @@ export function HomeExperience() {
         <AmbientCanvas />
         <div className="relative mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-5 py-16">
           <h1 className="font-heading text-6xl leading-none text-[var(--text)] md:text-8xl">The Why Axis</h1>
-          <p className="mt-6 max-w-2xl text-2xl leading-9 text-[var(--text-dim)]">
-            See why the math is true - not just that it is.
+          <p className="mt-6 max-w-2xl text-2xl leading-9 text-[var(--stroke)]">
+            See why the math is true — not just that it is.
           </p>
         </div>
       </section>

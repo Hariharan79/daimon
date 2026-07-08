@@ -16,6 +16,7 @@ export interface LessonSection {
 export interface Lesson {
   slug: string;
   title: string;
+  titleParts?: Array<string | { tex: string }>;
   tagline: string;
   marquee?: boolean;
   order: number;

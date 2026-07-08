@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { Slider } from "@/components/ui/Slider";
 import { useScene } from "@/lib/engine/scene";
-import { clear, drawAxes, drawCurve, drawPanel, drawReadout, sceneColors, type Panel } from "../shared/canvas";
+import { clear, drawAxes, drawCaption, drawCurve, drawPanel, drawReadoutPanel, sceneColors, type Panel } from "../shared/canvas";
 import { sampleFunction } from "../shared/ode";
 
 const tRange: [number, number] = [0, 8];
@@ -22,12 +22,13 @@ export function BasisMixer() {
     (ctx: CanvasRenderingContext2D) => {
       clear(ctx);
       const panel: Panel = { x: 42, y: 50, w: ctx.canvas.clientWidth - 84, h: ctx.canvas.clientHeight - 100 };
-      drawPanel(ctx, panel, "two basis curves span the family");
+      drawCaption(ctx, "basis curves span the family", "bottom");
+      drawPanel(ctx, panel);
       drawAxes(ctx, panel, tRange, yRange);
       drawCurve(ctx, panel, basis1, tRange, yRange, sceneColors.grey, 2, [8, 8]);
       drawCurve(ctx, panel, basis2, tRange, yRange, sceneColors.grey, 2, [3, 7]);
       drawCurve(ctx, panel, mix, tRange, yRange, sceneColors.blue, 4);
-      drawReadout(ctx, [`c1 = ${c1.toFixed(2)}`, `c2 = ${c2.toFixed(2)}`, "y = c1 y1 + c2 y2"]);
+      drawReadoutPanel(ctx, [`c1 = ${c1.toFixed(2)}`, `c2 = ${c2.toFixed(2)}`, "y = c1 y1 + c2 y2"]);
     },
     [basis1, basis2, c1, c2, mix],
   );

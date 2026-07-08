@@ -33,7 +33,7 @@ export const partialDerivatives: Lesson = {
       body: (
         <p>
           Move the two slice controls. The blue slice keeps <Katex tex="x=a" /> fixed, and the green slice keeps
-          <Katex tex="y=b" /> fixed. Each highlighted curve is an ordinary one-variable graph hiding inside the surface.
+          {" "}<Katex tex="y=b" /> fixed. Each highlighted curve is an ordinary one-variable graph hiding inside the surface.
         </p>
       ),
     },
@@ -79,7 +79,7 @@ export const partialDerivatives: Lesson = {
             <p>
               The first limit is the ordinary difference quotient along the line <Katex tex="y=b" />. The linear
               approximation adds the two first-order changes: one from moving in <Katex tex="x" />, one from moving in
-              <Katex tex="y" />. Differentiability says the leftover error is tiny compared with the step length.
+              {" "}<Katex tex="y" />. Differentiability says the leftover error is tiny compared with the step length.
             </p>
           </RigorBlock>
         </>

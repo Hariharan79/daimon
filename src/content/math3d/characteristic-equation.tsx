@@ -11,6 +11,7 @@ import type { Lesson } from "../types";
 export const characteristicEquation: Lesson = {
   slug: "characteristic-equation",
   title: "Why e^rt",
+  titleParts: ["Why ", { tex: "e^{rt}" }],
   tagline: "Exponentials turn constant-coefficient differential equations into algebra.",
   order: 4,
   marquee: true,
@@ -74,7 +75,7 @@ export const characteristicEquation: Lesson = {
           <RigorBlock>
             <p>
               Since <Katex tex="e^{rt}" /> is never zero, the only way the substituted equation can vanish for every
-              <Katex tex="t" /> is for <Katex tex="a r^2+b r+c=0" />. The roots name the exponential building blocks.
+              {" "}<Katex tex="t" /> is for <Katex tex="a r^2+b r+c=0" />. The roots name the exponential building blocks.
             </p>
           </RigorBlock>
         </>
@@ -87,7 +88,7 @@ export const characteristicEquation: Lesson = {
       body: (
         <p>
           Drag the root <Katex tex="r=\alpha+\beta i" />. The real part <Katex tex="\alpha" /> controls the envelope
-          <Katex tex="e^{\alpha t}" />. The imaginary part <Katex tex="\beta" /> is rotation speed, and projecting
+          {" "}<Katex tex="e^{\alpha t}" />. The imaginary part <Katex tex="\beta" /> is rotation speed, and projecting
           that rotation onto the real axis gives the cosine wave.
         </p>
       ),

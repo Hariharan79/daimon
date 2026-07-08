@@ -53,7 +53,7 @@ export const laplace: Lesson = {
           <WhyCallout>
             <p>
               The transform of a derivative is multiplication by <Katex tex="s" /> plus boundary information from
-              <Katex tex="t=0" />. That is why a Laplace solve handles the entire initial-value problem in one pass.
+              {" "}<Katex tex="t=0" />. That is why a Laplace solve handles the entire initial-value problem in one pass.
             </p>
           </WhyCallout>
           <PauseAndPonder
@@ -75,7 +75,7 @@ export const laplace: Lesson = {
           <RigorBlock>
             <p>
               Integration by parts moves the derivative from <Katex tex="f" /> onto the exponential weight
-              <Katex tex="e^{-st}" />. The boundary term at <Katex tex="0" /> is exactly the initial value, which is
+              {" "}<Katex tex="e^{-st}" />. The boundary term at <Katex tex="0" /> is exactly the initial value, which is
               why the transformed equation remembers the starting data.
             </p>
           </RigorBlock>
@@ -89,7 +89,7 @@ export const laplace: Lesson = {
       body: (
         <p>
           Shrink the pulse while keeping its area equal to <Katex tex="1" />. The rectangle becomes a model for
-          <Katex tex="\delta(t-a)" />, and the spring response converges to a clean impulse response.
+          {" "}<Katex tex="\delta(t-a)" />, and the spring response converges to a clean impulse response.
         </p>
       ),
     },

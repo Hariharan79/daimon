@@ -20,12 +20,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--bg-page)] text-[var(--text)]">
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-page)]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
           <Link href="/" className="font-heading text-xl font-semibold">
             <span>The Why </span>
             <span className="text-[var(--accent)]">Axis</span>
           </Link>
-          <nav className="hidden items-center gap-5 text-sm text-[var(--text-dim)] sm:flex">
+          <nav className="order-3 flex w-full items-center justify-between gap-2 text-xs text-[var(--text-dim)] sm:order-none sm:w-auto sm:justify-start sm:gap-5 sm:text-sm">
             <Link className="hover:text-[var(--text)]" href="/">
               Home
             </Link>

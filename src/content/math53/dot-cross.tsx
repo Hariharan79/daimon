@@ -32,7 +32,7 @@ export const dotCross: Lesson = {
       body: (
         <p>
           Drag either vector until the projection shadow collapses to zero. The readout crosses through
-          <Katex tex="0" /> exactly when the vectors meet at a right angle.
+          {" "}<Katex tex="0" /> exactly when the vectors meet at a right angle.
         </p>
       ),
     },
@@ -62,7 +62,7 @@ export const dotCross: Lesson = {
       body: (
         <p>
           Drag the two vectors until they nearly line up. The parallelogram flattens, and the magnitude
-          <Katex tex="|\mathbf a\times\mathbf b|" /> falls toward <Katex tex="0" /> with it.
+          {" "}<Katex tex="|\mathbf a\times\mathbf b|" /> falls toward <Katex tex="0" /> with it.
         </p>
       ),
     },
@@ -77,8 +77,8 @@ export const dotCross: Lesson = {
           <RigorBlock>
             <p>
               Drop the height of the parallelogram from the tip of <Katex tex="\mathbf b" />. That height is
-              <Katex tex="|\mathbf b|\sin\theta" />, so base times height gives
-              <Katex tex="|\mathbf a|\,|\mathbf b|\sin\theta" />. The direction records which side of the plane the
+              {" "}<Katex tex="|\mathbf b|\sin\theta" />, so base times height gives
+              {" "}<Katex tex="|\mathbf a|\,|\mathbf b|\sin\theta" />. The direction records which side of the plane the
               oriented area points toward.
             </p>
           </RigorBlock>

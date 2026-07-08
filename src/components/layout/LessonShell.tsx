@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { getCourse, getLessonPosition, lessonKey } from "@/content/courses";
 import type { CourseId, LessonSection } from "@/content/types";
-import { smooth } from "@/lib/easing";
 import { EMPTY_SECTIONS_SEEN, useProgressStore } from "@/state/progress";
 import { useSettingsStore } from "@/state/settings";
+import { LessonTitle } from "./LessonTitle";
 
 interface LessonShellProps {
   courseId: CourseId;
@@ -22,9 +22,6 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
   const position = getLessonPosition(courseId, lessonSlug);
   const lesson = position?.lesson;
   const [activeSectionId, setActiveSectionId] = useState(lesson?.sections[0]?.id ?? "");
-  const [currentSceneId, setCurrentSceneId] = useState(lesson?.sections[0]?.sceneId ?? "");
-  const [previousSceneId, setPreviousSceneId] = useState<string | undefined>();
-  const [fade, setFade] = useState(1);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   const fontScale = useSettingsStore((state) => state.fontScale);
   const reduced = useSettingsStore((state) => state.effectiveReducedMotion());
@@ -35,7 +32,7 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
   const completed = useProgressStore((state) => (lesson ? Boolean(state.completed[lessonKey(courseId, lesson.slug)]) : false));
 
   const activeSection = lesson?.sections.find((section) => section.id === activeSectionId) ?? lesson?.sections[0];
-  const activeSceneId = activeSection?.sceneId ?? currentSceneId;
+  const activeSceneId = activeSection?.sceneId ?? "";
   const seenSet = useMemo(() => new Set(seen), [seen]);
 
   useEffect(() => {
@@ -77,37 +74,6 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
     return () => observer.disconnect();
   }, [lesson]);
 
-  useEffect(() => {
-    if (!activeSceneId || activeSceneId === currentSceneId) {
-      return;
-    }
-    if (reduced) {
-      const raf = requestAnimationFrame(() => {
-        setPreviousSceneId(undefined);
-        setCurrentSceneId(activeSceneId);
-        setFade(1);
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-    let raf = 0;
-    let start = 0;
-    const fromSceneId = currentSceneId;
-    const run = (now: number) => {
-      start ||= now;
-      const alpha = Math.min(1, (now - start) / 520);
-      setPreviousSceneId(fromSceneId);
-      setCurrentSceneId(activeSceneId);
-      setFade(smooth(alpha));
-      if (alpha < 1) {
-        raf = requestAnimationFrame(run);
-      } else {
-        setPreviousSceneId(undefined);
-      }
-    };
-    raf = requestAnimationFrame(run);
-    return () => cancelAnimationFrame(raf);
-  }, [activeSceneId, currentSceneId, reduced]);
-
   if (!course || !lesson || !position) {
     return null;
   }
@@ -123,7 +89,9 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
           {course.title} · {course.institution}
         </Link>
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h1 className="font-heading text-4xl leading-tight text-[var(--text)] md:text-6xl">{lesson.title}</h1>
+          <h1 className="font-heading text-4xl leading-tight text-[var(--text)] md:text-6xl">
+            <LessonTitle lesson={lesson} />
+          </h1>
           {lesson.marquee ? (
             <span className="rounded-full border border-[var(--focus)] px-3 py-1 text-xs font-semibold uppercase text-[var(--focus)]">
               ⭐ marquee
@@ -154,6 +122,7 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
                   sectionRefs.current[section.id] = node;
                 }}
                 data-section-id={section.id}
+                data-section-scene-id={section.sceneId ?? ""}
                 className="scroll-mt-28 border-l border-[var(--border)] pl-5"
                 style={{ "--lesson-font-scale": fontScale } as CSSProperties}
               >
@@ -214,12 +183,15 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
             <div className="relative aspect-[4/3] max-h-[80vh] min-h-[360px]">
               {sceneIds.map((sceneId) => {
                 const Scene = lesson.scenes[sceneId];
-                const isCurrent = sceneId === currentSceneId;
-                const isPrevious = sceneId === previousSceneId;
-                const opacity = isCurrent ? fade : isPrevious ? 1 - fade : 0;
+                const isCurrent = sceneId === activeSceneId;
                 return (
-                  <div key={sceneId} className="absolute inset-0" style={{ opacity }}>
-                    <Scene active={isCurrent && fade > 0.5} />
+                  <div
+                    key={sceneId}
+                    data-sticky-scene-id={sceneId}
+                    className="absolute inset-0 transition-opacity ease-out"
+                    style={{ opacity: isCurrent ? 1 : 0, transitionDuration: reduced ? "0ms" : "260ms" }}
+                  >
+                    <Scene active={isCurrent} />
                   </div>
                 );
               })}
