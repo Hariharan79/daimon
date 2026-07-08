@@ -1,0 +1,94 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Katex } from "@/components/ui/Katex";
+import { Slider } from "@/components/ui/Slider";
+import { smooth } from "@/lib/easing";
+import type { SceneProps } from "@/content/types";
+import { useSettingsStore } from "@/state/settings";
+
+function MorphToken({
+  tex,
+  x0,
+  y0,
+  x1,
+  y1,
+  progress,
+  color,
+}: {
+  tex: string;
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+  progress: number;
+  color?: string;
+}) {
+  const eased = smooth(progress);
+  const x = x0 + (x1 - x0) * eased;
+  const y = y0 + (y1 - y0) * eased;
+  return (
+    <span className="absolute text-2xl md:text-3xl" style={{ left: `${x}%`, top: `${y}%`, color, transform: "translate(-50%, -50%)" }}>
+      <Katex tex={tex} />
+    </span>
+  );
+}
+
+export function ProductRuleReverse({ active }: SceneProps) {
+  const [scrub, setScrub] = useState(0);
+  const reduced = useSettingsStore((state) => state.effectiveReducedMotion());
+  const speed = useSettingsStore((state) => state.speed);
+  const progress = reduced ? 1 : scrub;
+  const flash = progress > 0.62 && progress < 0.82;
+
+  useEffect(() => {
+    if (!active || reduced) return;
+    let raf = 0;
+    let start = 0;
+    const run = (now: number) => {
+      start ||= now;
+      const t = ((now - start) / 1000) * speed;
+      setScrub((Math.sin(t * 0.65 - Math.PI / 2) + 1) / 2);
+      raf = requestAnimationFrame(run);
+    };
+    raf = requestAnimationFrame(run);
+    return () => cancelAnimationFrame(raf);
+  }, [active, reduced, speed]);
+
+  return (
+    <div className="grid gap-3 p-3">
+      <div className="relative h-[340px] overflow-hidden bg-[var(--bg-scene)]">
+        <div className="absolute left-5 top-5 font-mono text-xs text-[var(--text-dim)]">reverse-engineer the product rule</div>
+        <div className="absolute left-1/2 top-[18%] flex -translate-x-1/2 items-center gap-2 text-3xl">
+          <Katex tex="y'+" />
+          <span className="rounded bg-[rgba(88,196,221,0.18)] px-1 text-[var(--accent)]">
+            <Katex tex="p(x)y" />
+          </span>
+          <Katex tex="=q(x)" />
+        </div>
+
+        <MorphToken tex="\mu y'" x0={18} y0={70} x1={31} y1={48} progress={progress} color="#58C4DD" />
+        <MorphToken tex="+" x0={34} y0={70} x1={44} y1={48} progress={progress} />
+        <MorphToken tex="\mu' y" x0={48} y0={70} x1={58} y1={48} progress={progress} color="#83C167" />
+        <MorphToken tex="(\mu y)'=" x0={26} y0={56} x1={18} y1={48} progress={progress} />
+        <MorphToken tex="\mu y'" x0={26} y0={82} x1={31} y1={68} progress={progress} color="#58C4DD" />
+        <MorphToken tex="+" x0={42} y0={82} x1={44} y1={68} progress={progress} />
+        <MorphToken tex="\mu p y" x0={57} y0={82} x1={58} y1={68} progress={progress} color="#83C167" />
+
+        <div
+          className="absolute left-1/2 top-[79%] flex -translate-x-1/2 items-center gap-2 rounded border px-4 py-3 text-2xl transition"
+          style={{
+            borderColor: flash ? "#FFFF00" : "var(--border)",
+            background: flash ? "rgba(255,255,0,0.1)" : "rgba(43,43,43,0.78)",
+            opacity: smooth(Math.max(0, (progress - 0.45) / 0.35)),
+          }}
+        >
+          <Katex tex="\mu'=\mu p" />
+          <span className="text-[var(--text-dim)]">so</span>
+          <Katex tex="\mu=e^{\int p(x)\,dx}" />
+        </div>
+      </div>
+      <Slider label="\mathrm{morph}" value={scrub} min={0} max={1} step={0.01} formatValue={(value) => `${Math.round(value * 100)}%`} onChange={setScrub} />
+    </div>
+  );
+}

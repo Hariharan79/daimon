@@ -7,8 +7,9 @@ import type { CoordinateSpace } from "@/lib/engine/space";
 import { drawReadout, drawSceneBase, sceneColors } from "../shared/canvas";
 
 function circle(ctx: CanvasRenderingContext2D, x: number, y: number, r: number): void {
+  const radius = Math.max(0, r);
   ctx.beginPath();
-  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
   ctx.stroke();
 }
 
@@ -21,7 +22,8 @@ export function PolarCells() {
       const right = ctx.canvas.clientWidth * 0.72;
       const cy = ctx.canvas.clientHeight * 0.5;
       const px = 45;
-      const rPx = radius * px;
+      const rPx = Math.max(0, radius * px);
+      const innerRPx = Math.max(0, rPx - 0.28 * px);
 
       ctx.strokeStyle = sceneColors.greyDim;
       ctx.lineWidth = 1;
@@ -53,7 +55,7 @@ export function PolarCells() {
       ctx.globalAlpha = 0.32;
       ctx.beginPath();
       ctx.arc(right, cy, rPx, theta0, theta1);
-      ctx.arc(right, cy, Math.max(0, rPx - 0.28 * px), theta1, theta0, true);
+      ctx.arc(right, cy, innerRPx, theta1, theta0, true);
       ctx.closePath();
       ctx.fill();
       ctx.globalAlpha = 1;
@@ -77,4 +79,3 @@ export function PolarCells() {
     </div>
   );
 }
-

@@ -39,12 +39,12 @@ function drawPinwheel(ctx: CanvasRenderingContext2D, space: CoordinateSpace, p: 
 }
 
 function drawBalloon(ctx: CanvasRenderingContext2D, space: CoordinateSpace, p: MathPoint, div: number, time: number): void {
-  const r = 0.42 + 0.16 * Math.tanh(div) + 0.025 * Math.sin(time * 5);
+  const r = Math.max(0.18, 0.42 + 0.16 * Math.tanh(div) + 0.025 * Math.sin(time * 5));
   const c = space.toPx(p);
   ctx.fillStyle = div >= 0 ? sceneColors.green : sceneColors.red;
   ctx.globalAlpha = 0.28;
   ctx.beginPath();
-  ctx.arc(c.x, c.y, space.scalePx(Math.max(0.18, r)), 0, Math.PI * 2);
+  ctx.arc(c.x, c.y, space.scalePx(r), 0, Math.PI * 2);
   ctx.fill();
   ctx.globalAlpha = 1;
   ctx.strokeStyle = div >= 0 ? sceneColors.green : sceneColors.red;
@@ -107,4 +107,3 @@ export function ProbeLab({ active }: SceneProps) {
     </div>
   );
 }
-

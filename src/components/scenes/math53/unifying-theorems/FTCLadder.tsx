@@ -19,7 +19,8 @@ export function FTCLadder() {
     (ctx: CanvasRenderingContext2D, space: CoordinateSpace) => {
       drawSceneBase(ctx, space, 0.5);
       const gap = 10;
-      const w = (ctx.canvas.clientWidth - 40 - gap * 3) / 4;
+      const panelGap = gap * (panels.length - 1);
+      const w = Math.max(0, ctx.canvas.clientWidth - 40 - panelGap) / panels.length;
       const y = 62;
       panels.forEach((panel, index) => {
         const x = 20 + index * (w + gap);
@@ -37,9 +38,10 @@ export function FTCLadder() {
           ctx.moveTo(x + 22, y + 96);
           ctx.lineTo(x + w - 22, y + 96);
         } else if (index === 1) {
-          ctx.rect(x + 28, y + 68, w - 56, 70);
+          ctx.rect(x + 28, y + 68, Math.max(0, w - 56), 70);
         } else if (index === 2) {
-          ctx.ellipse(x + w / 2, y + 104, w * 0.32, 46, 0, 0, Math.PI * 2);
+          const rimRadiusX = Math.max(0, w * 0.32);
+          ctx.ellipse(x + w / 2, y + 104, rimRadiusX, 46, 0, 0, Math.PI * 2);
         } else {
           ctx.arc(x + w / 2, y + 104, 44, 0, Math.PI * 2);
         }
@@ -66,4 +68,3 @@ export function FTCLadder() {
     </div>
   );
 }
-

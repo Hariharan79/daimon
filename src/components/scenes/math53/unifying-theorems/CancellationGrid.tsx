@@ -23,7 +23,7 @@ export function CancellationGrid({ active }: SceneProps) {
     (ctx: CanvasRenderingContext2D, space: CoordinateSpace, time: number) => {
       drawSceneBase(ctx, space, 0.5);
       const n = Math.round(resolution);
-      const size = Math.min(ctx.canvas.clientWidth - 72, ctx.canvas.clientHeight - 112);
+      const size = Math.max(0, Math.min(ctx.canvas.clientWidth - 72, ctx.canvas.clientHeight - 112));
       const x0 = (ctx.canvas.clientWidth - size) / 2;
       const y0 = 54;
       const cell = size / n;
@@ -93,4 +93,3 @@ export function CancellationGrid({ active }: SceneProps) {
     </div>
   );
 }
-
