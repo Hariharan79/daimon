@@ -32,7 +32,7 @@ const speeds: Array<{ label: string; value: Speed }> = [
   { label: "2x", value: 2 },
 ];
 
-export function SettingsDrawer({ open, onClose }: SettingsDrawerProps) {
+export function SettingsControls() {
   const settings = useSettingsStore();
 
   function setTheme(theme: ThemeName) {
@@ -45,6 +45,56 @@ export function SettingsDrawer({ open, onClose }: SettingsDrawerProps) {
     applyTheme(settings.theme, accent);
   }
 
+  return (
+    <div className="grid gap-5">
+      <SegmentedControl label="Theme" value={settings.theme} options={themes} onChange={setTheme} />
+      <SegmentedControl label="Accent" value={settings.accent} options={accents} onChange={setAccent} />
+      <SegmentedControl label="Speed" value={settings.speed} options={speeds} onChange={settings.setSpeed} />
+      <SegmentedControl
+        label="Reduced motion"
+        value={settings.reducedMotion}
+        options={[
+          { label: "Auto", value: "auto" as ReducedMotion },
+          { label: "On", value: "on" as ReducedMotion },
+          { label: "Off", value: "off" as ReducedMotion },
+        ]}
+        onChange={settings.setReducedMotion}
+      />
+      <Slider
+        label="Font scale"
+        value={settings.fontScale}
+        min={0.9}
+        max={1.3}
+        step={0.05}
+        formatValue={(value) => `${value.toFixed(2)}x`}
+        onChange={(value) => {
+          settings.setFontScale(value);
+          document.documentElement.style.setProperty("--font-scale", String(value));
+        }}
+      />
+      <SegmentedControl
+        label="Detail"
+        value={settings.detailLevel}
+        options={[
+          { label: "Intuition", value: "intuition" as DetailLevel },
+          { label: "Rigor", value: "rigor" as DetailLevel },
+        ]}
+        onChange={settings.setDetailLevel}
+      />
+      <SegmentedControl
+        label="Angles"
+        value={settings.angleUnits}
+        options={[
+          { label: "Radians", value: "rad" as AngleUnits },
+          { label: "Degrees", value: "deg" as AngleUnits },
+        ]}
+        onChange={settings.setAngleUnits}
+      />
+    </div>
+  );
+}
+
+export function SettingsDrawer({ open, onClose }: SettingsDrawerProps) {
   return (
     <>
       <button
@@ -67,51 +117,7 @@ export function SettingsDrawer({ open, onClose }: SettingsDrawerProps) {
             Close
           </button>
         </div>
-        <div className="grid gap-5">
-          <SegmentedControl label="Theme" value={settings.theme} options={themes} onChange={setTheme} />
-          <SegmentedControl label="Accent" value={settings.accent} options={accents} onChange={setAccent} />
-          <SegmentedControl label="Speed" value={settings.speed} options={speeds} onChange={settings.setSpeed} />
-          <SegmentedControl
-            label="Reduced motion"
-            value={settings.reducedMotion}
-            options={[
-              { label: "Auto", value: "auto" as ReducedMotion },
-              { label: "On", value: "on" as ReducedMotion },
-              { label: "Off", value: "off" as ReducedMotion },
-            ]}
-            onChange={settings.setReducedMotion}
-          />
-          <Slider
-            label="Font scale"
-            value={settings.fontScale}
-            min={0.9}
-            max={1.3}
-            step={0.05}
-            formatValue={(value) => `${value.toFixed(2)}x`}
-            onChange={(value) => {
-              settings.setFontScale(value);
-              document.documentElement.style.setProperty("--font-scale", String(value));
-            }}
-          />
-          <SegmentedControl
-            label="Detail"
-            value={settings.detailLevel}
-            options={[
-              { label: "Intuition", value: "intuition" as DetailLevel },
-              { label: "Rigor", value: "rigor" as DetailLevel },
-            ]}
-            onChange={settings.setDetailLevel}
-          />
-          <SegmentedControl
-            label="Angles"
-            value={settings.angleUnits}
-            options={[
-              { label: "Radians", value: "rad" as AngleUnits },
-              { label: "Degrees", value: "deg" as AngleUnits },
-            ]}
-            onChange={settings.setAngleUnits}
-          />
-        </div>
+        <SettingsControls />
       </aside>
     </>
   );
