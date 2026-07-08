@@ -13,6 +13,8 @@ interface ProgressState {
   resetProgress: () => void;
 }
 
+export const EMPTY_SECTIONS_SEEN: readonly string[] = Object.freeze([]);
+
 export const useProgressStore = create<ProgressState>()(
   persist(
     (set) => ({
@@ -21,7 +23,11 @@ export const useProgressStore = create<ProgressState>()(
       lastVisited: undefined,
       markSectionSeen: (lessonId, sectionId) =>
         set((state) => {
-          const seen = new Set(state.sectionsSeen[lessonId] ?? []);
+          const current = state.sectionsSeen[lessonId] ?? EMPTY_SECTIONS_SEEN;
+          if (current.includes(sectionId)) {
+            return state;
+          }
+          const seen = new Set(current);
           seen.add(sectionId);
           return { sectionsSeen: { ...state.sectionsSeen, [lessonId]: [...seen] } };
         }),

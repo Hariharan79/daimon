@@ -1,0 +1,24 @@
+TASK: Phase C2 of "The Why Axis" — replace the placeholder content for Math 53 lessons 5–9 with real lessons + real interactive scenes. Read first: `.planning/prompts/content-style.md` (binding style guide), `.planning/DESIGN.md` §7 (Math 53 table), `.planning/research/math53.md` §3 (topic numbers below), and the existing lessons from Phase C1 (src/content/math53/gradient.tsx etc.) as the quality reference — match their structure and craft.
+
+Build these five lessons (replace placeholder files in src/content/math53/, scenes under src/components/scenes/math53/<slug>/):
+
+5. `lagrange` — "The kissing curves" ⭐ (topic 21)
+   Scene: LagrangeExplorer — contour plot of f (preset: distance-to-point, or x·y); a constraint curve g=c (circle or ellipse); a point the learner drags ALONG the constraint (constrained dragging — project pointer onto the curve); the level curve of f through the point drawn live; ∇f and ∇g arrows at the point; f-value readout. Everywhere the level curve visibly CROSSES the constraint; at the optimum it kisses tangentially and the two gradient arrows become parallel — highlight that moment (yellow flash + "∇f = λ∇g" appearing). Add a small f-along-the-constraint strip chart underneath so the max/min is also visible as a 1D graph.
+
+6. `jacobian` — "Why the stretch factor" ⭐ (topics 22, 23, 24, 25)
+   Scenes: (a) FubiniSlices — surface volume as bread-slicing: box-grid Riemann sum with resolution slider, then slab animation; (b) PolarCells — side-by-side Cartesian grid (uniform squares) vs polar grid (wedges growing with r) over the same disk; (c) JacobianWarp (the marquee) — two linked panels: uniform (u,v) grid left, its image under a preset transformation T (polar map, linear map with draggable matrix, shear) right; hovering/dragging highlights ONE cell: unit square left, its parallelogram image right with the two tangent-vector edges ∂T/∂u, ∂T/∂v drawn and live |J| = area readout; a "resolution" slider showing finer cells → better parallelogram approximation.
+
+7. `line-integrals` — "Work along a path" (topics 26, 27, 28)
+   Scenes: (a) FieldPlayground — quiver plot of preset fields (uniform, rotation/vortex, source, gradient-of-hill), click to drop leaf particles that ride the flow leaving streamline trails; (b) WorkAccumulator — a path through a field with an animated dot; at the dot, F decomposes into along-path (green) and perpendicular (grey, fading) components; a running ∫F·dr strip chart fills in below as the dot travels; (c) PathIndependence — a gradient field (from a potential with visible contours) + two fixed endpoints + THREE different preset paths (straight, arc, wild detour) each showing its computed work — all identical; toggle to the vortex field where the three values differ and a closed loop nets nonzero.
+
+8. `curl-divergence` — "Spin and stretch" (topic 30)
+   Scene: ProbeLab — one field canvas with preset picker (vortex, source, saddle-ish shear, uniform); two draggable probes: a PINWHEEL that visibly spins at the local curl rate (direction = sign) and a BALLOON (circle) that inflates/deflates at the local divergence rate; live mono readouts "curl = …", "div = …" computed numerically at the probe; a legend connecting probe behavior to the formulas via Katex. Encourage exploration: "park the pinwheel where it stops spinning."
+
+9. `unifying-theorems` — "The boundary tells all" ⭐ capstone (topics 29, 33, 34)
+   Scenes: (a) CancellationGrid (the marquee) — a region tiled into cells, each cell showing a small circulating arrow loop (local curl); a play button that highlights the pairwise cancellation of every shared interior edge (opposite arrows fading out together, animated wave across the grid), leaving only the outer boundary lit; resolution slider (equality holds at ANY resolution); circulation totals readout: sum of cells = boundary total; (b) StokesMorph — a boundary circle with a surface over it whose bulge height is a slider (flat disk ↔ dome, drawn as a shaded 2.5D canvas projection or r3f surface); the total-curl-flux readout stays CONSTANT as the surface morphs; (c) FTCLadder — the capstone 4-panel strip: FTC on an interval → Green's on a region → Stokes' on a surface → Divergence on a solid, each panel a mini-diagram with "interior sum ⇒ boundary total" and one shared sentence beneath; write this section as the emotional payoff of the whole course.
+
+Lesson narrative per content-style.md; the research file §3 topics 29/33/34 contain the exact cancellation argument — keep it central. KaTeX everywhere. 5–7 sections per lesson wiring scenes via sceneId.
+
+CONSTRAINTS: strict TS; no new runtime deps; palette/CSS vars only; files ≤ ~400 lines; all existing tests keep passing; do NOT modify .planning/.
+
+VERIFY: `pnpm build`, `pnpm lint`, `pnpm test` pass; /math53/lagrange, /math53/jacobian, /math53/line-integrals, /math53/curl-divergence, /math53/unifying-theorems load with zero console errors. No commits.

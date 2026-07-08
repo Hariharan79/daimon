@@ -33,62 +33,75 @@ const speeds: Array<{ label: string; value: Speed }> = [
 ];
 
 export function SettingsControls() {
-  const settings = useSettingsStore();
+  const theme = useSettingsStore((state) => state.theme);
+  const accent = useSettingsStore((state) => state.accent);
+  const speed = useSettingsStore((state) => state.speed);
+  const reducedMotion = useSettingsStore((state) => state.reducedMotion);
+  const fontScale = useSettingsStore((state) => state.fontScale);
+  const detailLevel = useSettingsStore((state) => state.detailLevel);
+  const angleUnits = useSettingsStore((state) => state.angleUnits);
+  const setThemeValue = useSettingsStore((state) => state.setTheme);
+  const setAccentValue = useSettingsStore((state) => state.setAccent);
+  const setSpeed = useSettingsStore((state) => state.setSpeed);
+  const setReducedMotion = useSettingsStore((state) => state.setReducedMotion);
+  const setFontScale = useSettingsStore((state) => state.setFontScale);
+  const setDetailLevel = useSettingsStore((state) => state.setDetailLevel);
+  const setAngleUnits = useSettingsStore((state) => state.setAngleUnits);
 
   function setTheme(theme: ThemeName) {
-    settings.setTheme(theme);
-    applyTheme(theme, settings.accent);
+    setThemeValue(theme);
+    applyTheme(theme, accent);
   }
 
   function setAccent(accent: AccentName) {
-    settings.setAccent(accent);
-    applyTheme(settings.theme, accent);
+    setAccentValue(accent);
+    applyTheme(theme, accent);
   }
 
   return (
     <div className="grid gap-5">
-      <SegmentedControl label="Theme" value={settings.theme} options={themes} onChange={setTheme} />
-      <SegmentedControl label="Accent" value={settings.accent} options={accents} onChange={setAccent} />
-      <SegmentedControl label="Speed" value={settings.speed} options={speeds} onChange={settings.setSpeed} />
+      <SegmentedControl label="Theme" value={theme} options={themes} onChange={setTheme} />
+      <SegmentedControl label="Accent" value={accent} options={accents} onChange={setAccent} />
+      <SegmentedControl label="Speed" value={speed} options={speeds} onChange={setSpeed} />
       <SegmentedControl
         label="Reduced motion"
-        value={settings.reducedMotion}
+        value={reducedMotion}
         options={[
           { label: "Auto", value: "auto" as ReducedMotion },
           { label: "On", value: "on" as ReducedMotion },
           { label: "Off", value: "off" as ReducedMotion },
         ]}
-        onChange={settings.setReducedMotion}
+        onChange={setReducedMotion}
       />
       <Slider
         label="Font scale"
-        value={settings.fontScale}
+        value={fontScale}
         min={0.9}
         max={1.3}
         step={0.05}
         formatValue={(value) => `${value.toFixed(2)}x`}
         onChange={(value) => {
-          settings.setFontScale(value);
+          setFontScale(value);
           document.documentElement.style.setProperty("--font-scale", String(value));
         }}
       />
       <SegmentedControl
         label="Detail"
-        value={settings.detailLevel}
+        value={detailLevel}
         options={[
           { label: "Intuition", value: "intuition" as DetailLevel },
           { label: "Rigor", value: "rigor" as DetailLevel },
         ]}
-        onChange={settings.setDetailLevel}
+        onChange={setDetailLevel}
       />
       <SegmentedControl
         label="Angles"
-        value={settings.angleUnits}
+        value={angleUnits}
         options={[
           { label: "Radians", value: "rad" as AngleUnits },
           { label: "Degrees", value: "deg" as AngleUnits },
         ]}
-        onChange={settings.setAngleUnits}
+        onChange={setAngleUnits}
       />
     </div>
   );

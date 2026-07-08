@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { getCourse, getLessonPosition, lessonKey } from "@/content/courses";
 import type { CourseId, LessonSection } from "@/content/types";
 import { smooth } from "@/lib/easing";
-import { useProgressStore } from "@/state/progress";
+import { EMPTY_SECTIONS_SEEN, useProgressStore } from "@/state/progress";
 import { useSettingsStore } from "@/state/settings";
 
 interface LessonShellProps {
@@ -31,7 +31,7 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
   const markSectionSeen = useProgressStore((state) => state.markSectionSeen);
   const markComplete = useProgressStore((state) => state.markComplete);
   const setLastVisited = useProgressStore((state) => state.setLastVisited);
-  const seen = useProgressStore((state) => (lesson ? state.sectionsSeen[lessonKey(courseId, lesson.slug)] ?? [] : []));
+  const seen = useProgressStore((state) => (lesson ? state.sectionsSeen[lessonKey(courseId, lesson.slug)] ?? EMPTY_SECTIONS_SEEN : EMPTY_SECTIONS_SEEN));
   const completed = useProgressStore((state) => (lesson ? Boolean(state.completed[lessonKey(courseId, lesson.slug)]) : false));
 
   const activeSection = lesson?.sections.find((section) => section.id === activeSectionId) ?? lesson?.sections[0];

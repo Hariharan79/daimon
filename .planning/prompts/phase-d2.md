@@ -1,0 +1,26 @@
+TASK: Phase D2 of "The Why Axis" — replace the placeholder content for Math 3D lessons 5–9 (the finale). Read first: `.planning/prompts/content-style.md`, `.planning/DESIGN.md` §7 (Math 3D table), `.planning/research/math3d.md` §2 (subtopics below) and §4, plus the D1 lessons — REUSE the ComplexPlane/RootDragger shared machinery from src/components/scenes/math3d/shared/ (the complex plane is the visual spine of this course; re-skin it, don't rebuild it).
+
+Build these five lessons:
+
+5. `springs` — "The spring knows algebra" ⭐ (2.5, 2.6)
+   Scene: SpringLab — an actual rendered mass-spring-damper (coiled spring drawn parametrically, hanging mass block, damper) animating x(t) in real time; sliders m, k, c; below, the x(t) curve draws synchronously; inset: the complex-plane root view (reuse shared component) with the two characteristic roots moving live as sliders move. Under/critically/over-damped emerge as one continuous family — the discriminant boundary marked on a small (c vs 4mk) map. Secondary scene: MethodMatch — undetermined-coefficients guess table vs variation of parameters landing on the same particular solution curve (side-by-side "recipe cards", simple).
+
+6. `resonance` — "Pushing in rhythm" ⭐ (2.7)
+   Scene: ResonanceLab — the SpringLab spring now driven by F₀cos(ωt) (rhythmic push arrow animating); sliders ω (vs fixed ω₀ marked on the dial) and damping c; main plot x(t) growing/beating live; a second panel accumulates the AMPLITUDE-vs-ω resonance curve as the learner sweeps ω (each tried ω leaves a dot; a "sweep" button traces it automatically) — sharp tall peak near ω₀ for small c, broad hump for large c; at c=0, ω=ω₀ the amplitude grows linearly without bound (mass swings off-panel; a t·cos(ωt) envelope line makes the WHY visible — the repeated-root t-factor). Narrative must connect: resonance ⇔ the same t-bump as repeated roots ⇔ constructive interference with yourself forever (Tacoma Narrows mention).
+
+7. `eigen-portraits` — "Straight lines hidden in the swirl" ⭐⭐ THE FLAGSHIP (3.1, 3.4, 3.5)
+   Scenes: (a) Unrolling — animated diagram: y″ + by′ + cy = 0 unrolls into the vector system x₁′ = x₂, x₂′ = −c·x₁ − b·x₂ (arrow diagram, Katex morph); (b) EigenExplorer — THE flagship of the entire platform, three linked views: [1] a 2×2 matrix A with draggable entry sliders (+ preset buttons: node, saddle, spiral, center, degenerate), [2] complex plane showing both eigenvalues live (reuse shared component; draggable in "eigen-drag" mode that back-solves a matrix), [3] phase-plane canvas: vector field of x′ = Ax, BOLD eigenvector lines through the origin (fading/vanishing when eigenvalues go complex), click-to-drop trajectories that curve along the eigen-skeleton (RK4, animated, fading trails), and a live classification badge (node / saddle / spiral / center / degenerate node + stability). All three views update each other. Performance matters: throttle field redraws, pre-render static layers. Narrative: the WHY from research 3.4 — eigenvectors as the directions the flow never rotates, straight-line solutions, complex eigenvalues = forced rotation — this is the richest payoff of the course; write it with corresponding care.
+
+8. `laplace` — "The two worlds" ⭐ (4.1–4.5)
+   Scenes: (a) TwoWorlds — split panel: t-domain graph left, s-domain expression right, animated L{·} bridge arrow; preset buttons (1, e^{at}, sin(ωt), t, u(t−a) step, δ spike) each animating both sides and appending the pair to a growing "dictionary" table below; (b) PipelineSolver — a worked IVP (x″ + x = δ(t−2), x(0)=0, x′(0)=0 or similar) as a 3-step pipeline the learner steps through: transform (ICs absorbed, highlighted), solve algebra in s, invert back → the solution graph draws; (c) DeltaLimit — pulse-width slider: unit-area rectangle grows taller/narrower toward the δ spike while a spring's response converges to the clean impulse response; (d) ConvolutionBuilder — a smooth forcing function approximated by n impulse spikes (slider); each spike spawns a shifted+scaled copy of the impulse response; their SUM converges to the true response curve — superposition across time made visible.
+
+9. `series-solutions` — "The coefficient factory" (5.1, 5.2)
+   Scenes: (a) TaylorHug — partial sums of a known series (e^x or 1/(1−x)) vs the true curve with a terms slider; show the radius-of-convergence wall for 1/(1−x); (b) CoefficientFactory — for y″ = xy (Airy) or y″ + y = 0: the recurrence relation displayed via Katex; a₀ and a₁ input sliders; a conveyor animation computes a₂, a₃, … one at a time (each new coefficient chip slides onto a shelf), and after each the partial-sum curve redraws, converging to the true solution (compare against RK4 ground truth curve, dashed).
+
+After lesson 9: update nothing else — the course pages already list all lessons.
+
+Lesson narrative per content-style.md. KaTeX everywhere. 5–7 sections per lesson.
+
+CONSTRAINTS: strict TS; no new runtime deps; palette/CSS vars only; files ≤ ~400 lines; all tests keep passing; do NOT modify .planning/.
+
+VERIFY: `pnpm build`, `pnpm lint`, `pnpm test` pass; /math3d/springs, /math3d/resonance, /math3d/eigen-portraits, /math3d/laplace, /math3d/series-solutions load with zero console errors. No commits.
