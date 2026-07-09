@@ -72,8 +72,10 @@ export function WriteOnEquation({ tex, duration = 2 }: WriteOnEquationProps) {
       (chunk) => !chunk.classList.contains("strut") && !chunk.classList.contains("mspace"),
     );
     const lagRatio = Math.min(4 / (chunks.length + 1), 0.2);
+    // Manim lag_ratio semantics: child i starts at i·lag·width, every child finishes by progress=1.
+    const width = 1 / (1 + lagRatio * Math.max(0, chunks.length - 1));
     chunks.forEach((chunk, index) => {
-      const local = Math.max(0, Math.min(1, (displayProgress - index * lagRatio) / (1 - lagRatio)));
+      const local = Math.max(0, Math.min(1, (displayProgress - index * lagRatio * width) / width));
       const eased = smooth(local);
       chunk.style.display = "inline-block";
       chunk.style.opacity = String(eased);

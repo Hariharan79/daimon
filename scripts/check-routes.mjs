@@ -30,7 +30,8 @@ try {
   const cdp = await ensureCdp();
   await checkConsole(cdp, routes.filter((route) => route.split("/").filter(Boolean).length === 2));
   await checkScrollConvergence(cdp, ["/math3d/eigen-portraits", "/math53/gradient"]);
-  console.log(`Checked ${routes.length} routes, lesson console output, and scene scroll convergence.`);
+  await checkEquationCompletion(cdp, ["/math53/parametric-curves", "/math3d/eigen-portraits"]);
+  console.log(`Checked ${routes.length} routes, lesson console output, scene scroll convergence, and equation write-on completion.`);
 } finally {
   server?.kill();
   chrome?.kill();
@@ -333,6 +334,67 @@ async function inspectSceneScroll(wsUrl, url) {
   });
   ws.close();
   return evaluation.result.result.value ?? [];
+}
+
+async function checkEquationCompletion(cdp, paths) {
+  const failures = [];
+  for (const route of paths) {
+    const target = await newTarget(cdp.port);
+    const result = await evaluateOnRoute(target.webSocketDebuggerUrl, `${origin}${route}`, `new Promise(async (resolve) => {
+      const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+      for (const equation of document.querySelectorAll(".katex")) {
+        equation.scrollIntoView({ block: "center" });
+        await wait(120);
+      }
+      await wait(4000);
+      const spans = Array.from(document.querySelectorAll(".katex-html > .base > span"));
+      const hidden = spans.filter((span) => Number.parseFloat(span.style.opacity || "1") < 0.99).length;
+      resolve({ total: spans.length, hidden });
+    })`);
+    await closeTarget(cdp.port, target.id);
+    if (!result || result.hidden > 0) {
+      failures.push(`${route}: ${result ? `${result.hidden}/${result.total}` : "?"} equation chunks never fully revealed`);
+    }
+  }
+  if (failures.length) {
+    throw new Error(`Equation write-on failures:\n${failures.join("\n")}`);
+  }
+}
+
+async function evaluateOnRoute(wsUrl, url, expression) {
+  const ws = new WebSocket(wsUrl);
+  await once(ws, "open");
+  let id = 0;
+  const pending = new Map();
+  let loaded;
+  const loadedPromise = new Promise((resolve) => {
+    loaded = resolve;
+  });
+  ws.addEventListener("message", (event) => {
+    const message = JSON.parse(event.data);
+    if (message.id && pending.has(message.id)) {
+      pending.get(message.id)(message);
+      pending.delete(message.id);
+      return;
+    }
+    if (message.method === "Page.loadEventFired") {
+      loaded();
+    }
+  });
+  const send = (method, params = {}) =>
+    new Promise((resolve) => {
+      const nextId = ++id;
+      pending.set(nextId, resolve);
+      ws.send(JSON.stringify({ id: nextId, method, params }));
+    });
+  await send("Page.enable");
+  await send("Runtime.enable");
+  await send("Page.navigate", { url });
+  await Promise.race([loadedPromise, wait(8000)]);
+  await wait(600);
+  const evaluation = await send("Runtime.evaluate", { awaitPromise: true, returnByValue: true, expression });
+  ws.close();
+  return evaluation.result?.result?.value;
 }
 
 function formatRemoteValue(value) {
