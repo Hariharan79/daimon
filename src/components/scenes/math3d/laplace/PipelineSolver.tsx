@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import type { SceneProps } from "@/content/types";
 import { useScene } from "@/lib/engine/scene";
 import { clear, drawAxes, drawCurve, drawPanel, drawReadout, sceneColors, type Panel, type Pt } from "../shared/canvas";
@@ -8,6 +9,11 @@ import { sampleFunction } from "../shared/ode";
 
 const tRange: [number, number] = [0, 9];
 const yRange: [number, number] = [-1.2, 1.2];
+const stepOptions = [
+  { label: "Step 1", value: 0 },
+  { label: "Step 2", value: 1 },
+  { label: "Step 3", value: 2 },
+];
 
 function solution(t: number): number {
   return t < 2 ? 0 : Math.sin(t - 2);
@@ -54,13 +60,7 @@ export function PipelineSolver({ active }: SceneProps) {
   return (
     <div className="grid gap-3 p-3">
       <canvas ref={ref} className="h-[370px] w-full bg-[var(--bg-scene)]" aria-label="Laplace IVP pipeline solver" />
-      <div className="flex gap-2">
-        {[0, 1, 2].map((index) => (
-          <button key={index} type="button" className={`rounded-md px-3 py-2 text-sm ${step === index ? "bg-[var(--accent)] text-[var(--bg-page)]" : "border border-[var(--border)] text-[var(--text)]"}`} onClick={() => setStep(index)}>
-            step {index + 1}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl label="Step" value={step} options={stepOptions} onChange={setStep} />
     </div>
   );
 }

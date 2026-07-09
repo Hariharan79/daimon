@@ -9,7 +9,7 @@ export function RigorBlock({ children }: { children: ReactNode }) {
   if (detailLevel !== "rigor") {
     return (
       <div className="my-5 inline-flex rounded-full border border-[var(--border)] bg-[var(--bg-panel)] px-3 py-1 text-sm text-[var(--text-dim)]">
-        Full derivation available - switch to Rigor in settings
+        Full derivation available. Switch to Rigor in settings.
       </div>
     );
   }

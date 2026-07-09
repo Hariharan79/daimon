@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { Slider } from "@/components/ui/Slider";
+import { GOLD, GREY_A, RED, withAlpha } from "@/lib/colors";
 import { useScene } from "@/lib/engine/scene";
 import type { CoordinateSpace } from "@/lib/engine/space";
 import type { SceneProps } from "@/content/types";
@@ -33,7 +34,7 @@ export function CoolingCup({ active }: SceneProps) {
       ctx.font = "13px var(--font-mono)";
       ctx.fillStyle = sceneColors.white;
       ctx.fillText("Newton cooling cup", 28, 32);
-      ctx.fillStyle = `rgba(252, 98, 85, ${0.18 + warm * 0.45})`;
+      ctx.fillStyle = withAlpha(RED, 0.18 + warm * 0.45);
       ctx.beginPath();
       ctx.roundRect(56, 112, 150, 126, 18);
       ctx.fill();
@@ -43,12 +44,12 @@ export function CoolingCup({ active }: SceneProps) {
       ctx.beginPath();
       ctx.arc(210, 166, 30, -Math.PI / 2, Math.PI / 2);
       ctx.stroke();
-      ctx.fillStyle = `rgba(240, 172, 95, ${0.45 + warm * 0.35})`;
+      ctx.fillStyle = withAlpha(GOLD, 0.45 + warm * 0.35);
       ctx.fillRect(72, 132 + (1 - warm) * 18, 118, 84 - (1 - warm) * 18);
       for (let i = 0; i < 3; i += 1) {
         const x = 88 + i * 38;
         const y = 92 - ((time * (0.6 + i * 0.12) * speed) % 32);
-        ctx.strokeStyle = `rgba(221,221,221,${0.2 + warm * 0.45})`;
+        ctx.strokeStyle = withAlpha(GREY_A, 0.2 + warm * 0.45);
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(x, y + 18);

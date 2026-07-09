@@ -63,7 +63,7 @@ export function RootDragger() {
         ctx.arc(marker.x, marker.y, 5, 0, Math.PI * 2);
         ctx.fill();
       }
-      drawReadout(ctx, [`α = ${root.re.toFixed(2)}`, `β = ${root.im.toFixed(2)}`, classifyRoot(root), root.re < -0.04 ? "decaying envelope" : root.re > 0.04 ? "growing envelope" : "neutral envelope"]);
+      drawReadout(ctx, [`α = ${root.re.toFixed(3)}`, `β = ${root.im.toFixed(3)}`, classifyRoot(root), root.re < -0.04 ? "decaying envelope" : root.re > 0.04 ? "growing envelope" : "neutral envelope"]);
     },
     [curve, lower, reduced, root, speed, upper],
   );

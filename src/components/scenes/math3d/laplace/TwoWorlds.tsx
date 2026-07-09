@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import type { SceneProps } from "@/content/types";
 import { useScene } from "@/lib/engine/scene";
 import { clear, drawArrowPx, drawAxes, drawCurve, drawPanel, drawReadout, sceneColors, type Panel, type Pt } from "../shared/canvas";
@@ -17,6 +18,7 @@ const presets = [
   { name: "u(t-a)", expr: "e^{-as}/s", fn: (t: number) => (t > 2 ? 1 : 0) },
   { name: "δ spike", expr: "e^{-as}", fn: (t: number) => (Math.abs(t - 2) < 0.08 ? 3 : 0) },
 ];
+const presetOptions = presets.map((item, index) => ({ label: item.name, value: index }));
 
 export function TwoWorlds({ active }: SceneProps) {
   const [selected, setSelected] = useState(2);
@@ -63,13 +65,7 @@ export function TwoWorlds({ active }: SceneProps) {
   return (
     <div className="grid gap-3 p-3">
       <canvas ref={ref} className="h-[390px] w-full bg-[var(--bg-scene)]" aria-label="Laplace transform two worlds dictionary" />
-      <div className="flex flex-wrap gap-2">
-        {presets.map((item, index) => (
-          <button key={item.name} type="button" className="rounded-md border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)]" onClick={() => choose(index)}>
-            {item.name}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl label="Pair" value={selected} options={presetOptions} onChange={choose} />
     </div>
   );
 }

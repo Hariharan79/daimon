@@ -52,7 +52,7 @@ export function DeltaLimit({ active }: SceneProps) {
       drawAxes(ctx, graph, tRange, rRange);
       drawCurve(ctx, graph, softened, tRange, rRange, sceneColors.green, 2.5, [6, 6]);
       drawCurve(ctx, graph, response, tRange, rRange, sceneColors.blue, 3.2);
-      drawReadout(ctx, [`width = ${width.toFixed(2)}`, `height = ${(1 / width).toFixed(2)}`, "area stays 1"]);
+      drawReadout(ctx, [`width = ${width.toFixed(3)}`, `height = ${(1 / width).toFixed(3)}`, "area stays 1"]);
     },
     [active, response, softened, width],
   );

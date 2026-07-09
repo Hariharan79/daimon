@@ -54,7 +54,7 @@ export function ChordLimit() {
       for (let i = 0; i < segments; i += 1) {
         dot(ctx, space, point((Math.PI * 2 * i) / segments), 0.045, sceneColors.yellow);
       }
-      drawReadout(ctx, [`segments = ${segments}`, `polygon = ${polygonLength.toFixed(4)}`, `true = ${trueLength.toFixed(4)}`]);
+      drawReadout(ctx, [`segments = ${segments}`, `polygon = ${polygonLength.toFixed(3)}`, `true = ${trueLength.toFixed(3)}`]);
     },
     [polygonLength, segments],
   );

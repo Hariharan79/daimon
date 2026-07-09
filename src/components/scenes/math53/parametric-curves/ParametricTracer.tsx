@@ -69,7 +69,7 @@ export function ParametricTracer({ active }: SceneProps) {
       parametricCurve(ctx, space, (u) => curve(preset, u), [tRange[0], t], { color: sceneColors.blue, width: 4, samples: 320 });
       dot(ctx, space, p, 0.1, sceneColors.blueSoft);
       arrow(ctx, space, p, { x: p.x + v.x * scale, y: p.y + v.y * scale }, { color: sceneColors.yellow, width: 4 });
-      drawReadout(ctx, [`t = ${t.toFixed(2)}`, `speed = ${speedValue.toFixed(2)}`, `preset = ${preset}`]);
+      drawReadout(ctx, [`t = ${t.toFixed(3)}`, `speed = ${speedValue.toFixed(3)}`, `preset = ${preset}`]);
     },
     [active, alpha, playing, preset, reduced, speed],
   );

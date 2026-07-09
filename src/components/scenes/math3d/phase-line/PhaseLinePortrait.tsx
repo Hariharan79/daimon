@@ -100,7 +100,7 @@ export function PhaseLinePortrait({ active }: SceneProps) {
         const special = (index === 1 && hover === "zero") || (index === 4 && hover === "capacity");
         drawCurve(ctx, right, shown, [0, 8.4], yRange, curveColors[index % curveColors.length], special ? 5 : 2.6);
       });
-      drawReadout(ctx, [`f(y)=k y(1-y/M)`, `k = ${k.toFixed(2)}`, `M = ${m.toFixed(2)}`, hover === "capacity" ? "M is stable" : hover === "zero" ? "0 is unstable" : "hover an equilibrium"]);
+      drawReadout(ctx, [`f(y)=k y(1-y/M)`, `k = ${k.toFixed(3)}`, `M = ${m.toFixed(3)}`, hover === "capacity" ? "M is stable" : hover === "zero" ? "0 is unstable" : "hover an equilibrium"]);
     },
     [active, hover, k, m, reduced, seeds, speed, yRange],
   );

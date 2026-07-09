@@ -105,7 +105,7 @@ export function CoefficientFactory({ active }: SceneProps) {
         const y = shelf.y + 72 + row * 36;
         ctx.fillStyle = index === terms - 1 && active ? sceneColors.yellow : sceneColors.blue;
         ctx.fillRect(x, y, shelf.w / 3 - 16, 25);
-        ctx.fillStyle = "#232323";
+        ctx.fillStyle = sceneColors.black;
         ctx.fillText(`a${index}=${coef.toFixed(2)}`, x + 6, y + 17);
       });
       ctx.restore();
@@ -114,7 +114,7 @@ export function CoefficientFactory({ active }: SceneProps) {
       drawCurve(ctx, graph, ground, xRange, yRange, sceneColors.grey, 2, [7, 7]);
       drawCurve(ctx, graph, partial, xRange, yRange, sceneColors.blue, 3.2);
     },
-    [a0, a1, active, coeffs, ground, partial, terms],
+    [active, coeffs, ground, partial, terms],
   );
   const ref = useScene(draw, [draw]);
 

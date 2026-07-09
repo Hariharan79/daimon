@@ -50,9 +50,9 @@ export function HomeExperience() {
       <section className="relative min-h-[520px] overflow-hidden border-b border-[var(--border)]">
         <AmbientCanvas />
         <div className="relative mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-5 py-16">
-          <h1 className="font-heading text-6xl leading-none text-[#F5F5F5] md:text-8xl">daimon</h1>
-          <p className="mt-6 max-w-2xl text-2xl leading-9 text-[#DDDDDD]">
-            See why the math is true — not just that it is.
+          <h1 className="font-heading text-6xl leading-none text-[var(--text)] md:text-8xl">daimon</h1>
+          <p className="mt-6 max-w-2xl text-2xl leading-9 text-[var(--stroke)]">
+            See why the math is true, not just that it is.
           </p>
         </div>
       </section>
@@ -63,7 +63,7 @@ export function HomeExperience() {
             href={lastVisited}
             className="mb-8 block border border-[var(--border)] bg-[var(--bg-panel)] p-5 hover:border-[var(--accent)]"
           >
-            <div className="text-sm font-semibold uppercase text-[var(--accent)]">Continue where you left off</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">Continue where you left off</div>
             <div className="mt-2 font-heading text-3xl text-[var(--text)]">{lastLesson.title}</div>
             <p className="mt-2 text-sm text-[var(--text-dim)]">
               {lastCourse.title} · {lastLesson.tagline}
@@ -85,7 +85,7 @@ export function HomeExperience() {
                 className="border border-[var(--border)] bg-[var(--bg-panel)] p-5 hover:border-[var(--course-accent)]"
                 style={{ "--course-accent": course.accentColor } as CSSProperties}
               >
-                <div className="text-sm font-semibold uppercase text-[var(--course-accent)]">{course.institution}</div>
+                <div className="text-xs font-semibold uppercase tracking-wide text-[var(--course-accent)]">{course.institution}</div>
                 <h2 className="mt-2 font-heading text-4xl text-[var(--text)]">{course.title}</h2>
                 <p className="mt-3 text-sm leading-6 text-[var(--text-dim)]">{course.blurb}</p>
                 <div className="mt-5 flex items-center justify-between text-sm text-[var(--text-dim)]">

@@ -186,6 +186,21 @@ export function colormap(t: number): string {
   ]);
 }
 
+export function withAlpha(color: string, alpha: number): string {
+  const value = color.trim();
+  if (value.startsWith("#")) {
+    const normalized = value.length === 4
+      ? `#${value[1]}${value[1]}${value[2]}${value[2]}${value[3]}${value[3]}`
+      : value;
+    const rgb = hexToRgb(normalized);
+    return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
+  }
+  if (value.startsWith("rgb(")) {
+    return value.replace(/^rgb\((.*)\)$/, `rgba($1, ${alpha})`);
+  }
+  return value;
+}
+
 export function applyTheme(theme: ThemeName, accent: AccentName): void {
   if (typeof document === "undefined") {
     return;

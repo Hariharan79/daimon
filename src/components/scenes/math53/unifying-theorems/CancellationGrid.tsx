@@ -77,7 +77,7 @@ export function CancellationGrid({ active }: SceneProps) {
       ctx.font = "13px var(--font-mono)";
       ctx.fillStyle = sceneColors.yellow;
       ctx.fillText("shared interior edges cancel in opposite directions", x0, y0 + size + 28);
-      drawReadout(ctx, [`cells = ${n * n}`, "sum of cells = boundary total", `boundary circulation = ${(4 * size / 100).toFixed(2)}`]);
+      drawReadout(ctx, [`cells = ${n * n}`, "sum of cells = boundary total", `boundary circulation = ${(4 * size / 100).toFixed(3)}`]);
     },
     [active, playing, reduced, resolution, speed],
   );

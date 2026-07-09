@@ -62,7 +62,7 @@ export function PolarWedge({ active }: SceneProps) {
       ctx.font = "14px var(--font-mono)";
       ctx.fillText("dr", space.toPx({ x: r1 * Math.cos(theta + dTheta) + 0.18, y: r1 * Math.sin(theta + dTheta) }).x, space.toPx({ x: 0, y: r1 * Math.sin(theta + dTheta) }).y);
       ctx.fillText("r dθ", space.toPx({ x: (r0 + 0.25) * Math.cos(theta + dTheta / 2), y: (r0 + 0.25) * Math.sin(theta + dTheta / 2) }).x, space.toPx({ x: 0, y: (r0 + 0.25) * Math.sin(theta + dTheta / 2) }).y);
-      drawReadout(ctx, [`r = ${radius.toFixed(2)}`, `dr = ${dr.toFixed(2)}`, `area ≈ ${(radius * dr * dTheta).toFixed(3)}`]);
+      drawReadout(ctx, [`r = ${radius.toFixed(3)}`, `dr = ${dr.toFixed(3)}`, `area ≈ ${(radius * dr * dTheta).toFixed(3)}`]);
     },
     [active, radius, reduced],
   );

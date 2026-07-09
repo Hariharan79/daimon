@@ -32,7 +32,7 @@ export function ZoomToFlat() {
       if (zoom > 4) drawContours(ctx, space, tangent, [-2, -1, 0, 1, 2], 3.8, 26);
       dot(ctx, space, { x: 0, y: 0 }, 0.1, sceneColors.yellow);
       arrow(ctx, space, { x: 0, y: 0 }, { x: grad.x * 0.7, y: grad.y * 0.7 }, { color: sceneColors.blue, width: 4 });
-      drawReadout(ctx, [`zoom = ${zoom.toFixed(1)}x`, `point = (${point.x.toFixed(2)}, ${point.y.toFixed(2)})`, `nearby contours straighten`]);
+      drawReadout(ctx, [`zoom = ${zoom.toFixed(1)}x`, `point = (${point.x.toFixed(3)}, ${point.y.toFixed(3)})`, `nearby contours straighten`]);
     },
     [grad.x, grad.y, local, point, tangent, zoom],
   );

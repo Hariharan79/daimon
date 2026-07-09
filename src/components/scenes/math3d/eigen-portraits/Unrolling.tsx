@@ -39,7 +39,7 @@ export function Unrolling({ active }: SceneProps) {
       ctx.globalAlpha = 1;
       drawArrowPx(ctx, { x: left.x + left.w + 18, y: left.y + left.h * 0.5 }, { x: right.x - 18, y: right.y + right.h * 0.5 }, sceneColors.yellow, 3);
       ctx.restore();
-      drawReadoutPanel(ctx, [`A = [[0, 1], [-c, -b]]`, `trace = ${(-b).toFixed(2)}`, `det = ${c.toFixed(2)}`]);
+      drawReadoutPanel(ctx, [`A = [[0, 1], [-c, -b]]`, `trace = ${(-b).toFixed(3)}`, `det = ${c.toFixed(3)}`]);
     },
     [active, b, c, matrixLines, reduced, speed],
   );

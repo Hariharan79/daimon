@@ -21,7 +21,7 @@ export function SegmentedControl<T extends string | number>({
           <button
             key={String(option.value)}
             type="button"
-            className="min-h-8 flex-1 rounded px-3 text-sm text-[var(--text)] transition data-[active=true]:bg-[var(--accent)] data-[active=true]:text-[var(--bg-page)]"
+            className="min-h-8 flex-1 rounded-md px-3 text-sm text-[var(--text)] transition data-[active=true]:bg-[var(--accent)] data-[active=true]:text-[var(--bg-page)]"
             data-active={option.value === value}
             onClick={() => onChange(option.value)}
           >

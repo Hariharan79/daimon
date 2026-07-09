@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Katex } from "@/components/ui/Katex";
 import { Slider } from "@/components/ui/Slider";
 import { smooth } from "@/lib/easing";
+import { BLUE, GREEN, withAlpha } from "@/lib/colors";
+import { sceneHudPanelClassName } from "@/lib/engine/draw";
 import type { SceneProps } from "@/content/types";
 import { useSettingsStore } from "@/state/settings";
 
@@ -58,33 +60,33 @@ export function ProductRuleReverse({ active }: SceneProps) {
   return (
     <div className="grid gap-3 p-3">
       <div className="relative h-[340px] overflow-hidden bg-[var(--bg-scene)]">
-        <div className="absolute left-5 top-5 font-mono text-xs text-[#DDDDDD]">reverse-engineer the product rule</div>
-        <div className="absolute left-1/2 top-[18%] flex -translate-x-1/2 items-center gap-2 text-3xl text-white">
+        <div className={sceneHudPanelClassName}>reverse-engineer the product rule</div>
+        <div className="absolute left-1/2 top-[18%] flex -translate-x-1/2 items-center gap-2 text-3xl text-[var(--text)]">
           <Katex tex="y'+" />
-          <span className="rounded bg-[rgba(88,196,221,0.18)] px-1 text-[var(--accent)]">
+          <span className="rounded-md px-1 text-[var(--accent)]" style={{ backgroundColor: withAlpha(BLUE, 0.18) }}>
             <Katex tex="p(x)y" />
           </span>
           <Katex tex="=q(x)" />
         </div>
 
-        <MorphToken tex="\mu y'" x0={18} y0={70} x1={31} y1={48} progress={progress} color="#58C4DD" />
+        <MorphToken tex="\mu y'" x0={18} y0={70} x1={31} y1={48} progress={progress} color={BLUE} />
         <MorphToken tex="+" x0={34} y0={70} x1={44} y1={48} progress={progress} />
-        <MorphToken tex="\mu' y" x0={48} y0={70} x1={58} y1={48} progress={progress} color="#83C167" />
+        <MorphToken tex="\mu' y" x0={48} y0={70} x1={58} y1={48} progress={progress} color={GREEN} />
         <MorphToken tex="(\mu y)' = {}" x0={26} y0={56} x1={22} y1={48} progress={progress} />
-        <MorphToken tex="\mu y'" x0={26} y0={82} x1={38} y1={68} progress={progress} color="#58C4DD" />
+        <MorphToken tex="\mu y'" x0={26} y0={82} x1={38} y1={68} progress={progress} color={BLUE} />
         <MorphToken tex="+" x0={42} y0={82} x1={51} y1={68} progress={progress} />
-        <MorphToken tex="\mu p y" x0={57} y0={82} x1={65} y1={68} progress={progress} color="#83C167" />
+        <MorphToken tex="\mu p y" x0={57} y0={82} x1={65} y1={68} progress={progress} color={GREEN} />
 
         <div
-          className="absolute left-1/2 top-[79%] flex -translate-x-1/2 items-center gap-2 rounded border px-4 py-3 text-2xl text-white transition"
+          className="absolute left-1/2 top-[79%] flex -translate-x-1/2 items-center gap-2 rounded-md border border-[var(--border)] px-4 py-3 text-2xl text-[var(--text)] transition"
           style={{
-            borderColor: flash ? "#FFFF00" : "#444444",
-            background: flash ? "rgba(255,255,0,0.1)" : "rgba(43,43,43,0.78)",
+            borderColor: flash ? "var(--focus)" : "var(--border)",
+            background: flash ? "var(--why-bg)" : "var(--bg-panel)",
             opacity: smooth(Math.max(0, (progress - 0.45) / 0.35)),
           }}
         >
           <Katex tex="\mu'=\mu p" />
-          <span className="text-[#DDDDDD]">so</span>
+          <span className="text-[var(--text-dim)]">so</span>
           <Katex tex="\mu=e^{\int p(x)\,dx}" />
         </div>
       </div>

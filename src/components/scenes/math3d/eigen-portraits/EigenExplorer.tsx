@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { Slider } from "@/components/ui/Slider";
 import type { SceneProps } from "@/content/types";
 import { useScene } from "@/lib/engine/scene";
@@ -34,6 +35,11 @@ const presets: Record<string, Matrix2> = {
   center: { a: 0, b: -1.4, c: 1.4, d: 0 },
   degenerate: { a: -0.75, b: 1, c: 0, d: -0.75 },
 };
+const presetOptions = Object.entries(presets).map(([name, value]) => ({
+  label: name[0].toUpperCase() + name.slice(1),
+  value: name,
+  matrix: value,
+}));
 
 function matrixPanels(w: number, h: number) {
   return {
@@ -96,6 +102,7 @@ function drawEigenLines(ctx: CanvasRenderingContext2D, panel: Panel, matrix: Mat
 
 export function EigenExplorer({ active }: SceneProps) {
   const [matrix, setMatrix] = useState<Matrix2>(presets.spiral);
+  const [preset, setPreset] = useState("spiral");
   const [seeds, setSeeds] = useState<Pt[]>([{ x: 1.4, y: 0.4 }, { x: -1, y: 1.2 }]);
   const draggingEigen = useRef(false);
   const roots = useMemo(() => eigenvalues(matrix), [matrix]);
@@ -103,6 +110,10 @@ export function EigenExplorer({ active }: SceneProps) {
   const paths = useMemo(() => seeds.map((seed) => traceMatrixTrajectory(matrix, seed)), [matrix, seeds]);
 
   const setEntry = (key: keyof Matrix2, value: number) => setMatrix((current) => ({ ...current, [key]: value }));
+  const choosePreset = (name: string) => {
+    setPreset(name);
+    setMatrix(presets[name]);
+  };
 
   const applyEigenDrag = (canvas: HTMLCanvasElement, event: PointerEvent<HTMLCanvasElement>) => {
     const { plane } = matrixPanels(canvas.clientWidth, canvas.clientHeight);
@@ -128,8 +139,8 @@ export function EigenExplorer({ active }: SceneProps) {
         drawDot(ctx, seed, 4, sceneColors.yellow);
       });
       drawReadout(ctx, [
-        `λ1 = ${roots[0].re.toFixed(2)} ${roots[0].im >= 0 ? "+" : "-"} ${Math.abs(roots[0].im).toFixed(2)}i`,
-        `λ2 = ${roots[1].re.toFixed(2)} ${roots[1].im >= 0 ? "+" : "-"} ${Math.abs(roots[1].im).toFixed(2)}i`,
+        `λ1 = ${roots[0].re.toFixed(3)} ${roots[0].im >= 0 ? "+" : "-"} ${Math.abs(roots[0].im).toFixed(3)}i`,
+        `λ2 = ${roots[1].re.toFixed(3)} ${roots[1].im >= 0 ? "+" : "-"} ${Math.abs(roots[1].im).toFixed(3)}i`,
         label,
         "click phase plane to drop a trajectory",
       ]);
@@ -164,13 +175,7 @@ export function EigenExplorer({ active }: SceneProps) {
           draggingEigen.current = false;
         }}
       />
-      <div className="flex flex-wrap gap-2">
-        {Object.entries(presets).map(([name, value]) => (
-          <button key={name} type="button" className="rounded-md border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)]" onClick={() => setMatrix(value)}>
-            {name}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl label="Preset" value={preset} options={presetOptions.map(({ label, value }) => ({ label, value }))} onChange={choosePreset} />
       <div className="grid gap-3 sm:grid-cols-4">
         <Slider label="a_{11}" value={matrix.a} min={-2.4} max={2.4} step={0.05} formatValue={(value) => value.toFixed(2)} onChange={(value) => setEntry("a", value)} />
         <Slider label="a_{12}" value={matrix.b} min={-2.4} max={2.4} step={0.05} formatValue={(value) => value.toFixed(2)} onChange={(value) => setEntry("b", value)} />

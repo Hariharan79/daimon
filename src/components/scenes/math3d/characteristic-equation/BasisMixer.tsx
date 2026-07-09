@@ -28,7 +28,7 @@ export function BasisMixer() {
       drawCurve(ctx, panel, basis1, tRange, yRange, sceneColors.grey, 2, [8, 8]);
       drawCurve(ctx, panel, basis2, tRange, yRange, sceneColors.grey, 2, [3, 7]);
       drawCurve(ctx, panel, mix, tRange, yRange, sceneColors.blue, 4);
-      drawReadoutPanel(ctx, [`c1 = ${c1.toFixed(2)}`, `c2 = ${c2.toFixed(2)}`, "y = c1 y1 + c2 y2"]);
+      drawReadoutPanel(ctx, [`c1 = ${c1.toFixed(3)}`, `c2 = ${c2.toFixed(3)}`, "y = c1 y1 + c2 y2"]);
     },
     [basis1, basis2, c1, c2, mix],
   );

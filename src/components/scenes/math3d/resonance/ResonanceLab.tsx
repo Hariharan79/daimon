@@ -141,8 +141,8 @@ export function ResonanceLab({ active }: SceneProps) {
       dots.forEach((dot) => drawDot(ctx, panelPoint(amp, dot.x, dot.y, wRange, ampRange), 4, sceneColors.blue));
       drawDot(ctx, panelPoint(amp, omega, finiteAmplitude(omega, c), wRange, ampRange), 6, sceneColors.yellow);
       drawReadout(ctx, [
-        `ω = ${omega.toFixed(2)}   ω0 = ${omega0.toFixed(2)}`,
-        `c = ${c.toFixed(2)}`,
+        `ω = ${omega.toFixed(3)}   ω0 = ${omega0.toFixed(3)}`,
+        `c = ${c.toFixed(3)}`,
         resonant ? "pure resonance: t envelope" : c < 0.25 ? "sharp practical peak" : "damping broadens the hump",
       ]);
     },
@@ -156,11 +156,19 @@ export function ResonanceLab({ active }: SceneProps) {
       <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end">
         <Slider label="\omega" value={omega} min={wRange[0]} max={wRange[1]} step={0.01} formatValue={(value) => value.toFixed(2)} onChange={setOmega} />
         <Slider label="c" value={c} min={0} max={1.2} step={0.01} formatValue={(value) => value.toFixed(2)} onChange={setC} />
-        <button type="button" className="rounded-md border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)]" onClick={() => setDots((current) => [...current, { x: omega, y: finiteAmplitude(omega, c) }])}>
-          add dot
+        <button
+          type="button"
+          className="inline-flex h-10 items-center justify-center rounded-md border border-[var(--border)] px-4 font-medium text-[var(--text)] transition hover:border-[var(--accent)]"
+          onClick={() => setDots((current) => [...current, { x: omega, y: finiteAmplitude(omega, c) }])}
+        >
+          Add dot
         </button>
-        <button type="button" className="rounded-md bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[var(--bg-page)]" onClick={() => setSweeping(true)}>
-          sweep
+        <button
+          type="button"
+          className="inline-flex h-10 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--accent)] px-4 font-medium text-[var(--bg-page)] transition hover:brightness-110"
+          onClick={() => setSweeping(true)}
+        >
+          Sweep
         </button>
       </div>
     </div>

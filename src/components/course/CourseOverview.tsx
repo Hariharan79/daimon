@@ -19,7 +19,7 @@ export function CourseOverview({ courseId }: { courseId: CourseId }) {
   return (
     <div className="mx-auto max-w-6xl px-5 py-12" style={{ "--course-accent": course.accentColor } as CSSProperties}>
       <header className="border-b border-[var(--border)] pb-8">
-        <div className="text-sm font-semibold uppercase text-[var(--course-accent)]">{course.institution}</div>
+        <div className="text-xs font-semibold uppercase tracking-wide text-[var(--course-accent)]">{course.institution}</div>
         <h1 className="mt-3 font-heading text-5xl text-[var(--text)] md:text-6xl">{course.title}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-8 text-[var(--text-dim)]">{course.blurb}</p>
       </header>

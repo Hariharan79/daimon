@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { Slider } from "@/components/ui/Slider";
 import type { SceneProps } from "@/content/types";
+import { sceneHudPanelClassName } from "@/lib/engine/draw";
 import { BLUE, GREEN, GREY_B, RED, YELLOW } from "@/lib/colors";
 import { numericGradient } from "@/lib/math/gradient";
 import type { ScalarField } from "@/lib/math/gradient";
@@ -120,7 +121,7 @@ function SceneGroup({ f, a, b, active }: { f: ScalarField; a: number; b: number;
 
 function WebGLFallback() {
   return (
-    <div className="flex h-full items-center justify-center bg-[var(--bg-scene)] px-6 text-center font-mono text-sm leading-6 text-[#DDDDDD]">
+    <div className="flex h-full items-center justify-center bg-[var(--bg-scene)] px-6 text-center font-mono text-sm leading-6 text-[var(--text-dim)]">
       Surface preview requires WebGL. Use the sliders below to inspect the derivative readout.
     </div>
   );
@@ -141,7 +142,7 @@ export function SurfaceSlicer({ active }: SceneProps) {
 
   return (
     <div className="grid gap-3 p-3">
-      <div className="h-[360px] overflow-hidden bg-[var(--bg-scene)]">
+      <div className="relative h-[360px] overflow-hidden bg-[var(--bg-scene)]">
         {hasWebGL ? (
           <Canvas camera={{ position: [5.5, 4.2, 6.2], fov: 45 }} gl={{ antialias: true }}>
             <ambientLight intensity={0.65} />
@@ -152,14 +153,15 @@ export function SurfaceSlicer({ active }: SceneProps) {
         ) : (
           <WebGLFallback />
         )}
+        <div className={sceneHudPanelClassName}>
+          <div>fx = {grad.x.toFixed(3)}</div>
+          <div>fy = {grad.y.toFixed(3)}</div>
+        </div>
       </div>
       <SegmentedControl label="Surface" value={preset} options={options} onChange={setPreset} />
       <div className="grid gap-3 sm:grid-cols-2">
         <Slider label="x=a" value={a} min={-2.6} max={2.6} step={0.02} formatValue={(value) => value.toFixed(2)} onChange={setA} />
         <Slider label="y=b" value={b} min={-2.6} max={2.6} step={0.02} formatValue={(value) => value.toFixed(2)} onChange={setB} />
-      </div>
-      <div className="font-mono text-xs text-[var(--text-dim)]">
-        fx = {grad.x.toFixed(3)} · fy = {grad.y.toFixed(3)}
       </div>
     </div>
   );

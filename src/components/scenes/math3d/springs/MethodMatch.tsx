@@ -47,7 +47,7 @@ export function MethodMatch({ active }: SceneProps) {
       drawAxes(ctx, graph, tRange, yRange);
       drawCurve(ctx, graph, curve, tRange, yRange, sceneColors.blue, 3.2);
       drawReadout(ctx, [
-        `ω = ${omega.toFixed(2)}`,
+        `ω = ${omega.toFixed(3)}`,
         Math.abs(omega - 2) < 0.08 ? "guess collides: add t" : "closed family guess works",
         "y'' + 4y = cos(ωt)",
       ]);

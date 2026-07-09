@@ -77,7 +77,7 @@ export function SlopeFieldExplorer({ active }: SceneProps) {
         <SegmentedControl label="Rule" value={preset} options={slopePresetOptions} onChange={setPreset} />
         <button
           type="button"
-          className="self-end rounded border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)]"
+          className="self-end rounded-md border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)] hover:border-[var(--accent)]"
           onClick={() => setInitials([])}
         >
           Clear ICs

@@ -11,8 +11,8 @@ export function PauseAndPonder({ question, answer }: PauseAndPonderProps) {
   const [revealed, setRevealed] = useState(false);
 
   return (
-    <section className="my-8 border border-[var(--border)] bg-[var(--bg-panel)] p-5">
-      <h2 className="mb-2 font-heading text-xl text-[var(--text)]">Pause and ponder</h2>
+    <section className="my-8 border-l-4 border-[var(--accent)] bg-[var(--bg-panel)] px-5 py-4">
+      <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--accent)]">Pause and ponder</h2>
       <div className="text-[var(--text-dim)]">{question}</div>
       {revealed ? (
         <div className="mt-4 text-[var(--text)]">{answer}</div>

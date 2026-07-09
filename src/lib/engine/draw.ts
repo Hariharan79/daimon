@@ -227,3 +227,82 @@ export function clearScene(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = background;
   ctx.fillRect(0, 0, ctx.canvas.clientWidth, ctx.canvas.clientHeight);
 }
+
+function themeVar(name: string, fallback: string): string {
+  if (typeof document === "undefined") {
+    return fallback;
+  }
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
+export function formatQuantity(value: number, digits = 3): string {
+  return value.toFixed(digits);
+}
+
+export function formatAngleDegrees(value: number): string {
+  return `${value.toFixed(1)}°`;
+}
+
+export function formatSliderValue(value: number): string {
+  return value.toFixed(2);
+}
+
+export const sceneHudPanelClassName =
+  "pointer-events-none absolute left-4 top-4 border border-[var(--border)] bg-[var(--bg-panel)] p-3 font-mono text-xs leading-5 text-[var(--text)]";
+
+function hudBorderColor(): string {
+  const border = themeVar("--border", "#444444");
+  if (border.startsWith("#")) {
+    const value = border.replace("#", "");
+    const normalized = value.length === 3
+      ? `${value[0]}${value[0]}${value[1]}${value[1]}${value[2]}${value[2]}`
+      : value;
+    const r = Number.parseInt(normalized.slice(0, 2), 16);
+    const g = Number.parseInt(normalized.slice(2, 4), 16);
+    const b = Number.parseInt(normalized.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, 0.3)`;
+  }
+  return border;
+}
+
+export function drawReadoutPanel(ctx: CanvasRenderingContext2D, lines: string[], x = 16, y = 16): void {
+  const padding = 12;
+  const lineHeight = 20;
+  ctx.save();
+  ctx.font = "13px var(--font-mono)";
+  ctx.textBaseline = "top";
+  const width = Math.max(...lines.map((line) => ctx.measureText(line).width), 0) + padding * 2;
+  const height = Math.max(lineHeight, lines.length * lineHeight) + padding * 2 - 4;
+  ctx.fillStyle = themeVar("--bg-panel", "#2b2b2b");
+  ctx.fillRect(x, y, width, height);
+  ctx.strokeStyle = hudBorderColor();
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, y + 0.5, width - 1, height - 1);
+  ctx.fillStyle = themeVar("--text", WHITE);
+  lines.forEach((line, index) => ctx.fillText(line, x + padding, y + padding + index * lineHeight));
+  ctx.restore();
+}
+
+export function drawReadout(ctx: CanvasRenderingContext2D, lines: string[], x = 16, y = 16): void {
+  drawReadoutPanel(ctx, lines, x, y);
+}
+
+export function drawCaption(ctx: CanvasRenderingContext2D, text: string, position: "top" | "bottom" = "top"): void {
+  const paddingX = 12;
+  const height = 28;
+  ctx.save();
+  ctx.font = "13px var(--font-mono)";
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "center";
+  const width = ctx.measureText(text).width + paddingX * 2;
+  const x = ctx.canvas.clientWidth / 2 - width / 2;
+  const y = position === "top" ? 12 : ctx.canvas.clientHeight - height - 12;
+  ctx.fillStyle = themeVar("--bg-panel", "#2b2b2b");
+  ctx.fillRect(x, y, width, height);
+  ctx.strokeStyle = hudBorderColor();
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, y + 0.5, width - 1, height - 1);
+  ctx.fillStyle = themeVar("--text", WHITE);
+  ctx.fillText(text, ctx.canvas.clientWidth / 2, y + height / 2);
+  ctx.restore();
+}

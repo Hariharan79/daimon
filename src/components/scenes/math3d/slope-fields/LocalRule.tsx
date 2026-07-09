@@ -70,7 +70,7 @@ export function LocalRule({ active }: SceneProps) {
 
       drawArrowPx(ctx, { x: center.x - dx / 2, y: center.y - dy / 2 }, { x: center.x + dx / 2, y: center.y + dy / 2 }, sceneColors.yellow, 4);
       drawDot(ctx, center, 8, sceneColors.blue);
-      drawReadout(ctx, [presetLabel(preset), `point = (${point.x.toFixed(2)}, ${point.y.toFixed(2)})`, `required slope = ${slope.toFixed(3)}`]);
+      drawReadout(ctx, [presetLabel(preset), `point = (${point.x.toFixed(3)}, ${point.y.toFixed(3)})`, `required slope = ${slope.toFixed(3)}`]);
     },
     [active, point, preset, reduced, speed],
   );

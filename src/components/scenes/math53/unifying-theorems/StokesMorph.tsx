@@ -49,7 +49,7 @@ export function StokesMorph() {
       ctx.fillStyle = sceneColors.yellow;
       ctx.font = "13px var(--font-mono)";
       ctx.fillText("same boundary C", cx - 54, cy + 56);
-      drawReadout(ctx, [`bulge = ${bulge.toFixed(2)}`, "∫∫ curl·dS = 6.283", "unchanged while surface morphs"]);
+      drawReadout(ctx, [`bulge = ${bulge.toFixed(3)}`, "∫∫ curl·dS = 6.283", "unchanged while surface morphs"]);
     },
     [bulge],
   );
@@ -62,4 +62,3 @@ export function StokesMorph() {
     </div>
   );
 }
-

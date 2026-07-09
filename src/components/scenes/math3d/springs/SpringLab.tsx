@@ -156,10 +156,10 @@ export function SpringLab({ active }: SceneProps) {
       drawComplexPlane(ctx, plane, roots[0], { reRange: rootRe, imRange: rootIm, title: "roots of mr²+cr+k" });
       drawDiscriminantMap(ctx, disc, m, k, c);
       drawReadoutPanel(ctx, [
-        `m = ${m.toFixed(2)}`,
-        `k = ${k.toFixed(2)}`,
-        `c = ${c.toFixed(2)}`,
-        `c² - 4mk = ${(c * c - 4 * m * k).toFixed(2)}`,
+        `m = ${m.toFixed(3)}`,
+        `k = ${k.toFixed(3)}`,
+        `c = ${c.toFixed(3)}`,
+        `c² - 4mk = ${(c * c - 4 * m * k).toFixed(3)}`,
         label,
       ]);
     },

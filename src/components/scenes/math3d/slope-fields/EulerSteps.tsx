@@ -48,7 +48,7 @@ export function EulerSteps() {
       drawCurve(ctx, panel, euler, xRange, yRange, sceneColors.yellow, 3);
       euler.forEach((p) => drawDot(ctx, panelPoint(panel, p.x, p.y, xRange, yRange), 3.5, sceneColors.yellow));
       drawDot(ctx, panelPoint(panel, initial.x, initial.y, xRange, yRange), 7, sceneColors.green);
-      drawReadout(ctx, ["y' = x-y", `h = ${h.toFixed(2)}`, `endpoint error ≈ ${endError.toFixed(3)}`]);
+      drawReadout(ctx, ["y' = x-y", `h = ${h.toFixed(3)}`, `endpoint error ≈ ${endError.toFixed(3)}`]);
     },
     [endError, euler, exact, h, initial],
   );

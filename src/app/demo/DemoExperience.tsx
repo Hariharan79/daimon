@@ -67,7 +67,7 @@ export function DemoExperience() {
   const canvasRef = useScene(draw, [draw]);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10">
+    <div className="mx-auto max-w-6xl px-5 py-12">
       <div className="mb-6">
         <h1 className="font-heading text-4xl text-[var(--text)] md:text-5xl">Euler&apos;s rotating shadow</h1>
         <p className="mt-3 max-w-2xl text-[var(--text-dim)]">
@@ -80,7 +80,7 @@ export function DemoExperience() {
           className="h-[520px] w-full border border-[var(--border)] bg-[var(--bg-scene)]"
           aria-label="Animated sine curve and rotating unit vector"
         />
-        <div className="flex flex-col gap-4 border border-[var(--border)] bg-[var(--bg-panel)] p-4 md:flex-row md:items-end">
+        <div className="flex flex-col gap-4 border border-[var(--border)] bg-[var(--bg-panel)] p-5 md:flex-row md:items-end">
           <div className="flex-1">
             <Slider
               label="frequency"

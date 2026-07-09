@@ -110,7 +110,7 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
   const lessonId = lessonKey(courseId, lesson.slug);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-8">
+    <div className="mx-auto max-w-6xl px-5 py-12">
       <header className="mb-10 border-b border-[var(--border)] pb-6">
         <Link className="text-sm font-medium text-[var(--accent)] hover:brightness-110" href={`/${course.id}`}>
           {course.title} · {course.institution}
@@ -120,7 +120,7 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
             <LessonTitle lesson={lesson} />
           </h1>
           {lesson.marquee ? (
-            <span className="rounded-full border border-[var(--focus)] px-3 py-1 text-xs font-semibold uppercase text-[var(--focus)]">
+            <span className="rounded-full border border-[var(--focus)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--focus)]">
               ⭐ marquee
             </span>
           ) : null}
@@ -176,28 +176,28 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
               className="rounded-md bg-[var(--accent)] px-4 py-3 font-semibold text-[var(--bg-page)] hover:brightness-110"
               onClick={() => markComplete(lessonId)}
             >
-              {completed ? "✓ Lesson complete" : "Got it - mark lesson complete"}
+              {completed ? "✓ Lesson complete" : "Got it: mark lesson complete"}
             </button>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               {position.previous ? (
-                <Link className="border border-[var(--border)] bg-[var(--bg-panel)] p-4 hover:border-[var(--accent)]" href={`/${courseId}/${position.previous.slug}`}>
-                  <div className="text-xs uppercase text-[var(--text-dim)]">Previous</div>
+                <Link className="border border-[var(--border)] bg-[var(--bg-panel)] p-5 hover:border-[var(--accent)]" href={`/${courseId}/${position.previous.slug}`}>
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]">Previous</div>
                   <div className="mt-2 font-heading text-xl text-[var(--text)]">{position.previous.title}</div>
                 </Link>
               ) : (
-                <Link className="border border-[var(--border)] bg-[var(--bg-panel)] p-4 hover:border-[var(--accent)]" href={`/${courseId}`}>
-                  <div className="text-xs uppercase text-[var(--text-dim)]">Course</div>
+                <Link className="border border-[var(--border)] bg-[var(--bg-panel)] p-5 hover:border-[var(--accent)]" href={`/${courseId}`}>
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]">Course</div>
                   <div className="mt-2 font-heading text-xl text-[var(--text)]">Back to overview</div>
                 </Link>
               )}
               {position.next ? (
-                <Link className="border border-[var(--border)] bg-[var(--bg-panel)] p-4 hover:border-[var(--accent)]" href={`/${courseId}/${position.next.slug}`}>
-                  <div className="text-xs uppercase text-[var(--text-dim)]">Next</div>
+                <Link className="border border-[var(--border)] bg-[var(--bg-panel)] p-5 hover:border-[var(--accent)]" href={`/${courseId}/${position.next.slug}`}>
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]">Next</div>
                   <div className="mt-2 font-heading text-xl text-[var(--text)]">{position.next.title}</div>
                 </Link>
               ) : (
-                <Link className="border border-[var(--border)] bg-[var(--bg-panel)] p-4 hover:border-[var(--accent)]" href={`/${courseId}`}>
-                  <div className="text-xs uppercase text-[var(--text-dim)]">Finished</div>
+                <Link className="border border-[var(--border)] bg-[var(--bg-panel)] p-5 hover:border-[var(--accent)]" href={`/${courseId}`}>
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-dim)]">Finished</div>
                   <div className="mt-2 font-heading text-xl text-[var(--text)]">Review course progress</div>
                 </Link>
               )}

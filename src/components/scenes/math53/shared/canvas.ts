@@ -7,6 +7,8 @@ import type { PointerEvent } from "react";
 
 export const sceneColors = { blue: BLUE, blueSoft: BLUE_B, green: GREEN, grey: GREY_B, greyDim: GREY_D, red: RED, white: WHITE, yellow: YELLOW };
 
+export { drawReadout } from "@/lib/engine/draw";
+
 export function pointFromPointer(canvas: HTMLCanvasElement, event: PointerEvent<HTMLCanvasElement>, frameHeight = 8): MathPoint {
   const rect = canvas.getBoundingClientRect();
   const x = event.clientX - rect.left;
@@ -27,17 +29,6 @@ export function drawSceneBase(ctx: CanvasRenderingContext2D, space: CoordinateSp
 export function drawVector(ctx: CanvasRenderingContext2D, space: CoordinateSpace, v: Vec2, color = BLUE, width = 4): void {
   arrow(ctx, space, { x: 0, y: 0 }, v, { color, width });
   dot(ctx, space, v, 0.075, color);
-}
-
-export function drawReadout(ctx: CanvasRenderingContext2D, lines: string[]): void {
-  ctx.save();
-  ctx.font = "13px var(--font-mono)";
-  ctx.textBaseline = "top";
-  ctx.fillStyle = WHITE;
-  lines.forEach((line, index) => {
-    ctx.fillText(line, 16, 16 + index * 20);
-  });
-  ctx.restore();
 }
 
 export function drawContours(

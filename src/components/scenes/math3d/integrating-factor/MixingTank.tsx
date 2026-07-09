@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { Slider } from "@/components/ui/Slider";
+import { BLUE, withAlpha } from "@/lib/colors";
 import { useScene } from "@/lib/engine/scene";
 import type { CoordinateSpace } from "@/lib/engine/space";
 import type { SceneProps } from "@/content/types";
@@ -50,7 +51,7 @@ export function MixingTank({ active }: SceneProps) {
       ctx.strokeStyle = sceneColors.grey;
       ctx.lineWidth = 4;
       ctx.strokeRect(62, 92, 164, 166);
-      ctx.fillStyle = `rgba(88,196,221,${0.16 + Math.min(0.55, amount / 80)})`;
+      ctx.fillStyle = withAlpha(BLUE, 0.16 + Math.min(0.55, amount / 80));
       ctx.fillRect(66, 254 - 158 * fill, 156, 158 * fill);
       ctx.strokeStyle = sceneColors.green;
       ctx.lineWidth = 6;
