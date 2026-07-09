@@ -23,12 +23,17 @@ import { resonanceAmplitude, simulateDriven } from "../shared/systems";
 
 const omega0 = 2;
 const tRange: [number, number] = [0, 18];
-const yRange: [number, number] = [-4.8, 4.8];
+const baseYRange: [number, number] = [-4.8, 4.8];
 const wRange: [number, number] = [0.4, 3.6];
 const ampRange: [number, number] = [0, 5];
 
-function cap(points: Pt[]): Pt[] {
-  return points.map((p) => ({ x: p.x, y: Math.max(yRange[0], Math.min(yRange[1], p.y)) }));
+function finiteAmplitude(omega: number, c: number): number {
+  const value = resonanceAmplitude(omega, c);
+  return Number.isFinite(value) ? Math.min(ampRange[1], value) : ampRange[1];
+}
+
+function finiteResponse(points: Pt[]): Pt[] {
+  return points.map((p) => ({ x: p.x, y: Number.isFinite(p.y) ? p.y : 0 }));
 }
 
 function drawDrivenSpring(ctx: CanvasRenderingContext2D, panel: Panel, x: number, force: number): void {
@@ -67,12 +72,17 @@ export function ResonanceLab({ active }: SceneProps) {
   const [sweeping, setSweeping] = useState(false);
   const speed = useSettingsStore((state) => state.speed);
   const reduced = useSettingsStore((state) => state.effectiveReducedMotion());
-  const response = useMemo(() => cap(simulateDriven(omega, c)), [c, omega]);
+  const response = useMemo(() => finiteResponse(simulateDriven(omega, c)), [c, omega]);
+  const yRange = useMemo<[number, number]>(() => {
+    const peak = Math.max(baseYRange[1], ...response.map((point) => Math.abs(point.y)));
+    const bound = Math.min(18, Math.max(baseYRange[1], Math.ceil(peak * 1.15)));
+    return [-bound, bound];
+  }, [response]);
   const resonanceCurve = useMemo(
     () =>
       Array.from({ length: 180 }, (_, index) => {
         const w = wRange[0] + ((wRange[1] - wRange[0]) * index) / 179;
-        return { x: w, y: Math.min(ampRange[1], resonanceAmplitude(w, c)) };
+        return { x: w, y: finiteAmplitude(w, c) };
       }),
     [c],
   );
@@ -82,7 +92,7 @@ export function ResonanceLab({ active }: SceneProps) {
     let i = 0;
     const id = window.setInterval(() => {
       const w = wRange[0] + ((wRange[1] - wRange[0]) * i) / 34;
-      setDots((current) => [...current, { x: w, y: Math.min(ampRange[1], resonanceAmplitude(w, c)) }].slice(-80));
+      setDots((current) => [...current, { x: w, y: finiteAmplitude(w, c) }].slice(-80));
       i += 1;
       if (i > 34) setSweeping(false);
     }, reduced ? 12 : 55 / speed);
@@ -99,16 +109,17 @@ export function ResonanceLab({ active }: SceneProps) {
       const amp: Panel = { x: w * 0.72, y: 54, w: w * 0.24, h: h - 102 };
       const t = reduced || !active ? 10 : (time * 0.95 * speed) % 18;
       const value = response[Math.min(response.length - 1, Math.floor((t / 18) * (response.length - 1)))]?.y ?? 0;
+      const springValue = Math.max(baseYRange[0], Math.min(baseYRange[1], value));
       const resonant = c < 0.03 && Math.abs(omega - omega0) < 0.04;
 
-      drawDrivenSpring(ctx, spring, value, Math.cos(omega * t));
+      drawDrivenSpring(ctx, spring, springValue, Math.cos(omega * t));
       drawPanel(ctx, graph, "x(t)");
       drawAxes(ctx, graph, tRange, yRange);
       drawCurve(ctx, graph, response, tRange, yRange, sceneColors.blue, 3);
       if (resonant) {
         const env = Array.from({ length: 100 }, (_, index) => {
           const tt = (18 * index) / 99;
-          return { x: tt, y: Math.min(4.7, 0.25 * tt) };
+          return { x: tt, y: Math.min(yRange[1] * 0.94, 0.25 * tt) };
         });
         drawCurve(ctx, graph, env, tRange, yRange, sceneColors.yellow, 2, [7, 7]);
         drawCurve(ctx, graph, env.map((p) => ({ x: p.x, y: -p.y })), tRange, yRange, sceneColors.yellow, 2, [7, 7]);
@@ -128,14 +139,14 @@ export function ResonanceLab({ active }: SceneProps) {
       ctx.stroke();
       ctx.setLineDash([]);
       dots.forEach((dot) => drawDot(ctx, panelPoint(amp, dot.x, dot.y, wRange, ampRange), 4, sceneColors.blue));
-      drawDot(ctx, panelPoint(amp, omega, Math.min(ampRange[1], resonanceAmplitude(omega, c)), wRange, ampRange), 6, sceneColors.yellow);
+      drawDot(ctx, panelPoint(amp, omega, finiteAmplitude(omega, c), wRange, ampRange), 6, sceneColors.yellow);
       drawReadout(ctx, [
         `ω = ${omega.toFixed(2)}   ω0 = ${omega0.toFixed(2)}`,
         `c = ${c.toFixed(2)}`,
         resonant ? "pure resonance: t envelope" : c < 0.25 ? "sharp practical peak" : "damping broadens the hump",
       ]);
     },
-    [active, c, dots, omega, reduced, resonanceCurve, response, speed],
+    [active, c, dots, omega, reduced, resonanceCurve, response, speed, yRange],
   );
   const ref = useScene(draw, [draw]);
 
@@ -145,7 +156,7 @@ export function ResonanceLab({ active }: SceneProps) {
       <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end">
         <Slider label="\omega" value={omega} min={wRange[0]} max={wRange[1]} step={0.01} formatValue={(value) => value.toFixed(2)} onChange={setOmega} />
         <Slider label="c" value={c} min={0} max={1.2} step={0.01} formatValue={(value) => value.toFixed(2)} onChange={setC} />
-        <button type="button" className="rounded-md border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)]" onClick={() => setDots((current) => [...current, { x: omega, y: Math.min(ampRange[1], resonanceAmplitude(omega, c)) }])}>
+        <button type="button" className="rounded-md border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)]" onClick={() => setDots((current) => [...current, { x: omega, y: finiteAmplitude(omega, c) }])}>
           add dot
         </button>
         <button type="button" className="rounded-md bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[var(--bg-page)]" onClick={() => setSweeping(true)}>

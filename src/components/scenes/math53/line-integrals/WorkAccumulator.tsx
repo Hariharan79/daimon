@@ -41,8 +41,9 @@ export function WorkAccumulator({ active }: SceneProps) {
       const f = field(p.x, p.y);
       const along = scale(tangent, dotProduct(f, tangent));
       const perp = scale(normal(tangent), dotProduct(f, normal(tangent)));
-      const upto = Math.floor(t * (samples.length - 1));
+      const upto = Math.max(0, Math.min(samples.length - 1, Math.floor(t * (samples.length - 1))));
       const chart = samples.map((_point, index) => integrateWork(field, samples, index));
+      const work = chart[upto] ?? 0;
 
       drawSceneBase(ctx, space, 0.5);
       drawQuiver(ctx, space, field, 12);
@@ -53,7 +54,7 @@ export function WorkAccumulator({ active }: SceneProps) {
       arrow(ctx, space, p, { x: p.x + along.x * 0.85, y: p.y + along.y * 0.85 }, { color: sceneColors.green, width: 5 });
       arrow(ctx, space, p, { x: p.x + perp.x * 0.85, y: p.y + perp.y * 0.85 }, { color: sceneColors.grey, width: 3, alpha: 0.55 });
       drawStripChart(ctx, 16, ctx.canvas.clientHeight - 86, Math.min(250, ctx.canvas.clientWidth - 32), 62, chart, upto);
-      drawReadout(ctx, [`F·T = ${dotProduct(f, unit(tangent)).toFixed(3)}`, `work = ${chart[upto].toFixed(3)}`, "green counts, grey vanishes"]);
+      drawReadout(ctx, [`F·T = ${dotProduct(f, unit(tangent)).toFixed(3)}`, `work = ${work.toFixed(3)}`, "green counts, grey vanishes"]);
     },
     [active, control, path, playing, reduced, samples, speed],
   );

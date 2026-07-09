@@ -84,8 +84,8 @@ export function WriteOnEquation({ tex, duration = 2 }: WriteOnEquationProps) {
   }, [displayProgress, html]);
 
   return (
-    <div ref={ref} className="my-8 overflow-hidden text-center text-3xl text-[var(--text)] md:text-4xl">
-      <span aria-label={tex} dangerouslySetInnerHTML={{ __html: html }} />
+    <div ref={ref} className="my-8 w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden text-center text-3xl text-[var(--text)] md:text-4xl">
+      <span className="inline-block min-w-fit px-1" aria-label={tex} dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );
 }

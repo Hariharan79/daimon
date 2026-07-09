@@ -84,3 +84,19 @@ h3 {
 .katex {
   font-size: 1em;
 }
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.katex-display > .katex {
+  display: inline-block;
+}
+
+@media (min-width: 1024px) {
+  .lesson-scene-frame canvas {
+    max-height: min(430px, 52vh);
+  }
+}

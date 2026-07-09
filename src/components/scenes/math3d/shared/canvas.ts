@@ -99,7 +99,7 @@ export function drawReadoutPanel(ctx: CanvasRenderingContext2D, lines: string[],
   ctx.textBaseline = "top";
   const width = Math.max(...lines.map((line) => ctx.measureText(line).width), 0) + padding * 2;
   const height = Math.max(lineHeight, lines.length * lineHeight) + padding * 2 - 4;
-  ctx.fillStyle = "rgba(43, 43, 43, 0.82)";
+  ctx.fillStyle = "#2B2B2B";
   ctx.fillRect(x, y, width, height);
   ctx.strokeStyle = "rgba(221, 221, 221, 0.22)";
   ctx.lineWidth = 1;
@@ -120,7 +120,7 @@ export function drawCaption(ctx: CanvasRenderingContext2D, text: string, positio
   const height = 28;
   const x = ctx.canvas.clientWidth / 2 - width / 2;
   const y = position === "top" ? 12 : ctx.canvas.clientHeight - height - 12;
-  ctx.fillStyle = "rgba(43, 43, 43, 0.82)";
+  ctx.fillStyle = "#2B2B2B";
   ctx.fillRect(x, y, width, height);
   ctx.strokeStyle = "rgba(221, 221, 221, 0.22)";
   ctx.strokeRect(x + 0.5, y + 0.5, width - 1, height - 1);

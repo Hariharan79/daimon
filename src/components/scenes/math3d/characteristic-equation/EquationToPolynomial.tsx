@@ -63,7 +63,7 @@ export function EquationToPolynomial({ active }: SceneProps) {
 
   return (
     <div className="grid gap-3 p-3">
-      <div className="relative h-[330px] overflow-hidden bg-[var(--bg-scene)]">
+      <div className="relative min-h-[390px] overflow-visible bg-[var(--bg-scene)]">
         <div className="absolute left-5 top-5 font-mono text-xs text-[#DDDDDD]">substitute y=e^rt, then divide by e^rt</div>
         <div className="absolute left-1/2 top-[24%] flex -translate-x-1/2 items-center gap-2 text-3xl text-white">
           <Katex tex="a y''+b y'+c y=0" />

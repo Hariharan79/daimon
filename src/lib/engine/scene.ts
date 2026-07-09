@@ -31,6 +31,7 @@ export class Scene {
 
   onFrame(cb: FrameCallback): () => void {
     this.callbacks.add(cb);
+    cb(this.ctx, this.space, this.elapsed, 0);
     return () => this.callbacks.delete(cb);
   }
 
@@ -42,6 +43,7 @@ export class Scene {
     this.canvas.height = Math.floor(height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.space.setSize(width, height);
+    this.callbacks.forEach((cb) => cb(this.ctx, this.space, this.elapsed, 0));
   }
 
   start(): void {

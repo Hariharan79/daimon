@@ -78,9 +78,16 @@ function drawDiscriminantMap(ctx: CanvasRenderingContext2D, panel: Panel, m: num
   const ratio = c * c / Math.max(0.01, 4 * m * k);
   const px = panel.x + Math.min(1, ratio / 1.8) * panel.w;
   ctx.fillStyle = sceneColors.white;
-  ctx.font = "12px var(--font-mono)";
-  ctx.fillText("under", panel.x + 8, panel.y + panel.h - 12);
-  ctx.fillText("over", panel.x + panel.w - 42, panel.y + panel.h - 12);
+  ctx.font = panel.w < 96 ? "10px var(--font-mono)" : "12px var(--font-mono)";
+  if (panel.w < 96) {
+    ctx.fillText("under", panel.x + 8, panel.y + panel.h - 26);
+    ctx.fillText("over", panel.x + 8, panel.y + panel.h - 10);
+  } else {
+    ctx.fillText("under", panel.x + 8, panel.y + panel.h - 12);
+    ctx.textAlign = "right";
+    ctx.fillText("over", panel.x + panel.w - 8, panel.y + panel.h - 12);
+    ctx.textAlign = "left";
+  }
   ctx.fillStyle = sceneColors.yellow;
   ctx.beginPath();
   ctx.arc(px, panel.y + panel.h * 0.42, 6, 0, Math.PI * 2);

@@ -23,5 +23,13 @@ export function Katex({ tex, display = false, color }: KatexProps) {
     });
   }, [tex, display]);
 
+  if (display) {
+    return (
+      <span className="block w-full min-w-0 max-w-full overflow-x-auto overflow-y-hidden text-center">
+        <span ref={ref} style={{ color }} aria-label={tex} />
+      </span>
+    );
+  }
+
   return <span ref={ref} style={{ color }} aria-label={tex} />;
 }

@@ -43,7 +43,7 @@ export function CrossArea() {
       drawVector(ctx, space, b, sceneColors.yellow, 4);
       dot(ctx, space, { x: a.x + b.x, y: a.y + b.y }, 0.07, sceneColors.green);
 
-      const barX = ctx.canvas.clientWidth - 42;
+      const barX = ctx.canvas.clientWidth - 18;
       const barH = Math.min(220, area * 28);
       ctx.strokeStyle = sceneColors.grey;
       ctx.lineWidth = 10;

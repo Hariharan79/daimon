@@ -70,10 +70,10 @@ export function ProductRuleReverse({ active }: SceneProps) {
         <MorphToken tex="\mu y'" x0={18} y0={70} x1={31} y1={48} progress={progress} color="#58C4DD" />
         <MorphToken tex="+" x0={34} y0={70} x1={44} y1={48} progress={progress} />
         <MorphToken tex="\mu' y" x0={48} y0={70} x1={58} y1={48} progress={progress} color="#83C167" />
-        <MorphToken tex="(\mu y)'=" x0={26} y0={56} x1={18} y1={48} progress={progress} />
-        <MorphToken tex="\mu y'" x0={26} y0={82} x1={31} y1={68} progress={progress} color="#58C4DD" />
-        <MorphToken tex="+" x0={42} y0={82} x1={44} y1={68} progress={progress} />
-        <MorphToken tex="\mu p y" x0={57} y0={82} x1={58} y1={68} progress={progress} color="#83C167" />
+        <MorphToken tex="(\mu y)' = {}" x0={26} y0={56} x1={22} y1={48} progress={progress} />
+        <MorphToken tex="\mu y'" x0={26} y0={82} x1={38} y1={68} progress={progress} color="#58C4DD" />
+        <MorphToken tex="+" x0={42} y0={82} x1={51} y1={68} progress={progress} />
+        <MorphToken tex="\mu p y" x0={57} y0={82} x1={65} y1={68} progress={progress} color="#83C167" />
 
         <div
           className="absolute left-1/2 top-[79%] flex -translate-x-1/2 items-center gap-2 rounded border px-4 py-3 text-2xl text-white transition"

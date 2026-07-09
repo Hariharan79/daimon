@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Slider } from "@/components/ui/Slider";
 import type { SceneProps } from "@/content/types";
 import { useScene } from "@/lib/engine/scene";
-import { clear, drawAxes, drawCurve, drawPanel, drawReadout, sceneColors, type Panel, type Pt } from "../shared/canvas";
+import { clear, drawAxes, drawCurve, drawPanel, sceneColors, type Panel, type Pt } from "../shared/canvas";
 
 const xRange: [number, number] = [-2.5, 2.5];
 const yRange: [number, number] = [-4, 4];
@@ -85,29 +85,34 @@ export function CoefficientFactory({ active }: SceneProps) {
       clear(ctx);
       const w = ctx.canvas.clientWidth;
       const h = ctx.canvas.clientHeight;
-      const shelf: Panel = { x: 28, y: 52, w: w * 0.36, h: h - 104 };
-      const graph: Panel = { x: w * 0.48, y: 52, w: w * 0.47, h: h - 104 };
+      const narrow = w < 700;
+      const shelf: Panel = narrow ? { x: 24, y: 42, w: w - 48, h: 188 } : { x: 28, y: 52, w: w * 0.36, h: h - 104 };
+      const graph: Panel = narrow ? { x: 24, y: 266, w: w - 48, h: h - 294 } : { x: w * 0.48, y: 52, w: w * 0.47, h: h - 104 };
       drawPanel(ctx, shelf, "coefficient factory");
       ctx.save();
-      ctx.font = "13px var(--font-mono)";
+      ctx.font = "12px var(--font-mono)";
       ctx.fillStyle = sceneColors.yellow;
-      ctx.fillText("a_{n+2}=a_{n-1}/((n+2)(n+1))", shelf.x + 12, shelf.y + 30);
+      if (shelf.w < 270) {
+        ctx.fillText("a_{n+2}=a_{n-1}", shelf.x + 12, shelf.y + 28);
+        ctx.fillText("/((n+2)(n+1))", shelf.x + 12, shelf.y + 46);
+      } else {
+        ctx.fillText("a_{n+2} = a_{n-1} / ((n+2)(n+1))", shelf.x + 12, shelf.y + 34);
+      }
       coeffs.slice(0, terms).forEach((coef, index) => {
         const col = index % 3;
         const row = Math.floor(index / 3);
         const x = shelf.x + 16 + col * (shelf.w / 3);
-        const y = shelf.y + 70 + row * 44;
+        const y = shelf.y + 72 + row * 36;
         ctx.fillStyle = index === terms - 1 && active ? sceneColors.yellow : sceneColors.blue;
-        ctx.fillRect(x, y, shelf.w / 3 - 16, 28);
+        ctx.fillRect(x, y, shelf.w / 3 - 16, 25);
         ctx.fillStyle = "#232323";
-        ctx.fillText(`a${index}=${coef.toFixed(2)}`, x + 7, y + 19);
+        ctx.fillText(`a${index}=${coef.toFixed(2)}`, x + 6, y + 17);
       });
       ctx.restore();
       drawPanel(ctx, graph, "partial sum vs RK4 truth");
       drawAxes(ctx, graph, xRange, yRange);
       drawCurve(ctx, graph, ground, xRange, yRange, sceneColors.grey, 2, [7, 7]);
       drawCurve(ctx, graph, partial, xRange, yRange, sceneColors.blue, 3.2);
-      drawReadout(ctx, [`y'' = x y`, `a0 = ${a0.toFixed(2)}`, `a1 = ${a1.toFixed(2)}`, `${terms} coefficients`]);
     },
     [a0, a1, active, coeffs, ground, partial, terms],
   );

@@ -93,12 +93,16 @@ export function classifyMatrix(matrix: Matrix2): string {
   const trace = matrix.a + matrix.d;
   const det = matrix.a * matrix.d - matrix.b * matrix.c;
   const disc = trace * trace - 4 * det;
-  if (Math.abs(disc) < 0.05) return trace < 0 ? "stable degenerate node" : "unstable degenerate node";
+  if (Math.abs(disc) < 0.05) {
+    if (Math.abs(trace) < 0.04) return "neutral degenerate node";
+    return trace < 0 ? "stable degenerate node" : "unstable degenerate node";
+  }
   if (Math.abs(l1.im) > 0.04) {
     if (Math.abs(l1.re) < 0.04) return "center";
     return l1.re < 0 ? "stable spiral" : "unstable spiral";
   }
   if (l1.re * l2.re < 0) return "saddle";
+  if (Math.abs(l1.re) < 0.04 && Math.abs(l2.re) < 0.04) return "neutral node";
   return l1.re < 0 && l2.re < 0 ? "stable node" : "unstable node";
 }
 

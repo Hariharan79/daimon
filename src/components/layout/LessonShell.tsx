@@ -17,6 +17,20 @@ function renderBody(section: LessonSection) {
   return typeof section.body === "function" ? section.body() : section.body;
 }
 
+function useDesktopSceneLayout(): boolean | null {
+  const [matches, setMatches] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const update = () => setMatches(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return matches;
+}
+
 export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
   const course = getCourse(courseId);
   const position = getLessonPosition(courseId, lessonSlug);
@@ -30,6 +44,7 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
   const setLastVisited = useProgressStore((state) => state.setLastVisited);
   const seen = useProgressStore((state) => (lesson ? state.sectionsSeen[lessonKey(courseId, lesson.slug)] ?? EMPTY_SECTIONS_SEEN : EMPTY_SECTIONS_SEEN));
   const completed = useProgressStore((state) => (lesson ? Boolean(state.completed[lessonKey(courseId, lesson.slug)]) : false));
+  const isDesktopSceneLayout = useDesktopSceneLayout();
 
   const activeSection = lesson?.sections.find((section) => section.id === activeSectionId) ?? lesson?.sections[0];
   const activeSceneId = activeSection?.sceneId ?? "";
@@ -53,32 +68,44 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
     if (!lesson) {
       return;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top))[0];
-        const id = visible?.target.getAttribute("data-section-id");
-        if (id) {
-          setActiveSectionId(id);
+    let raf = 0;
+    const updateActiveSection = () => {
+      raf = 0;
+      const targetY = window.innerHeight * 0.42;
+      let best: { id: string; distance: number } | null = null;
+      for (const section of lesson.sections) {
+        const node = sectionRefs.current[section.id];
+        if (!node) continue;
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+        const distance = Math.abs(rect.top - targetY);
+        if (!best || distance < best.distance) {
+          best = { id: section.id, distance };
         }
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: 0 },
-    );
-    lesson.sections.forEach((section) => {
-      const node = sectionRefs.current[section.id];
-      if (node) {
-        observer.observe(node);
       }
-    });
-    return () => observer.disconnect();
+      if (best) {
+        setActiveSectionId(best.id);
+      }
+    };
+    const scheduleUpdate = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(updateActiveSection);
+    };
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, [lesson]);
 
   if (!course || !lesson || !position) {
     return null;
   }
 
-  const sceneIds = Array.from(new Set(lesson.sections.map((section) => section.sceneId).filter(Boolean))) as string[];
+  const ActiveScene = activeSceneId ? lesson.scenes[activeSceneId] : undefined;
   const sectionCount = lesson.sections.length;
   const lessonId = lessonKey(courseId, lesson.slug);
 
@@ -111,10 +138,10 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
         </div>
       </header>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,42rem)_minmax(22rem,1fr)]">
-        <article className="grid gap-10">
+      <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,42rem)_minmax(22rem,1fr)]">
+        <article className="grid min-w-0 gap-10">
           {lesson.sections.map((section, index) => {
-            const Scene = section.sceneId ? lesson.scenes[section.sceneId] : undefined;
+            const Scene = section.sceneId && activeSectionId === section.id && isDesktopSceneLayout === false ? lesson.scenes[section.sceneId] : undefined;
             return (
               <section
                 key={section.id}
@@ -123,19 +150,19 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
                 }}
                 data-section-id={section.id}
                 data-section-scene-id={section.sceneId ?? ""}
-                className="scroll-mt-28 border-l border-[var(--border)] pl-5"
+                className="min-w-0 scroll-mt-28 border-l border-[var(--border)] pl-5"
                 style={{ "--lesson-font-scale": fontScale } as CSSProperties}
               >
                 <div className="mb-3 text-sm font-semibold text-[var(--accent)]">{String(index + 1).padStart(2, "0")}</div>
                 <h2 className="font-heading text-3xl text-[var(--text)]">{section.title}</h2>
                 <div
-                  className="mt-4 max-w-prose text-[var(--text-dim)]"
+                  className="mt-4 min-w-0 max-w-prose text-[var(--text-dim)]"
                   style={{ fontSize: "calc(16px * var(--lesson-font-scale))", lineHeight: 1.75 }}
                 >
                   {renderBody(section)}
                 </div>
                 {Scene ? (
-                  <div className="mt-6 overflow-hidden border border-[var(--border)] bg-[var(--bg-scene)] lg:hidden">
+                  <div className="lesson-scene-frame mt-6 border border-[var(--border)] bg-[var(--bg-scene)] lg:hidden">
                     <Scene active={activeSectionId === section.id} />
                   </div>
                 ) : null}
@@ -179,22 +206,18 @@ export function LessonShell({ courseId, lessonSlug }: LessonShellProps) {
         </article>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-28 max-h-[80vh] overflow-hidden border border-[var(--border)] bg-[var(--bg-scene)]">
-            <div className="relative aspect-[4/3] max-h-[80vh] min-h-[360px]">
-              {sceneIds.map((sceneId) => {
-                const Scene = lesson.scenes[sceneId];
-                const isCurrent = sceneId === activeSceneId;
-                return (
-                  <div
-                    key={sceneId}
-                    data-sticky-scene-id={sceneId}
-                    className="absolute inset-0 transition-opacity ease-out"
-                    style={{ opacity: isCurrent ? 1 : 0, transitionDuration: reduced ? "0ms" : "260ms" }}
-                  >
-                    <Scene active={isCurrent} />
-                  </div>
-                );
-              })}
+          <div className="lesson-scene-frame sticky top-28 border border-[var(--border)] bg-[var(--bg-scene)]">
+            <div
+              key={activeSceneId}
+              data-sticky-scene-id={activeSceneId}
+              className="transition-opacity ease-out"
+              style={{ opacity: ActiveScene ? 1 : 0, transitionDuration: reduced ? "0ms" : "220ms" }}
+            >
+              {ActiveScene && isDesktopSceneLayout === true ? (
+                <ActiveScene active />
+              ) : (
+                <div className="min-h-[360px]" aria-hidden />
+              )}
             </div>
           </div>
           <div className="mt-3 text-sm text-[var(--text-dim)]">

@@ -322,9 +322,11 @@ async function inspectSceneScroll(wsUrl, url) {
         await wait(460);
         const expected = section.dataset.sectionSceneId;
         const scenes = Array.from(document.querySelectorAll("[data-sticky-scene-id]"));
-        const active = scenes
-          .map((scene) => ({ id: scene.dataset.stickySceneId, opacity: Number.parseFloat(getComputedStyle(scene).opacity) || 0 }))
-          .sort((a, b) => b.opacity - a.opacity)[0];
+        if (scenes.length !== 1) {
+          failures.push(section.dataset.sectionId + ": expected one mounted sticky scene, saw " + scenes.length);
+          continue;
+        }
+        const active = { id: scenes[0].dataset.stickySceneId, opacity: Number.parseFloat(getComputedStyle(scenes[0]).opacity) || 0 };
         if (!active || active.id !== expected || active.opacity < 0.85) {
           failures.push(section.dataset.sectionId + ": expected " + expected + ", saw " + (active ? active.id + "@" + active.opacity.toFixed(2) : "none"));
         }
