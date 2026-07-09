@@ -17,12 +17,21 @@ for (const file of files) {
   }
 }
 
+// In JSX attribute strings backslashes are literal, so `\\theta` reaches KaTeX as a
+// line break followed by the plain letters "theta" — valid TeX, wrong output.
+const doubledCommand =
+  /\\\\(theta|lambda|omega|alpha|beta|gamma|delta|epsilon|phi|rho|mu|tau|sigma|pi|infty|nabla|partial|cos|sin|tan|ln|log|exp|frac|sqrt|mathbf|mathrm|int|sum|approx|cdot|times|det|left|right|langle|rangle)\b/;
+
 const failures = [];
 for (const { file, tex } of expressions) {
   try {
     katex.renderToString(tex, { throwOnError: true, strict: "ignore" });
   } catch (error) {
     failures.push(`${file}: ${tex}\n  ${error.message}`);
+  }
+  const doubled = tex.match(doubledCommand);
+  if (doubled) {
+    failures.push(`${file}: ${tex}\n  suspicious "\\\\${doubled[1]}" — JSX attributes take single backslashes (\\${doubled[1]})`);
   }
 }
 

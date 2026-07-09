@@ -51,7 +51,7 @@ function drawDemo(
   dot(ctx, space, tip, 0.08, YELLOW);
   dashedLine(ctx, space, tip, { x: tip.x, y: 0 }, { color: GREEN, width: 2 });
   vector(ctx, space, { x: tip.x, y: 0 }, { x: tip.x, y: tip.y }, { color: GREEN, width: 3 });
-  label(ctx, space, "sin(theta)", { x: tip.x + 0.1, y: tip.y / 2 }, GREEN);
+  label(ctx, space, "sin θ", { x: tip.x + 0.1, y: tip.y / 2 }, GREEN);
 }
 
 export function DemoExperience() {
@@ -95,10 +95,10 @@ export function DemoExperience() {
           <PlayButton state={playing ? "pause" : "play"} onClick={() => setPlaying((value) => !value)} />
         </div>
       </section>
-      <WriteOnEquation tex="e^{i\\theta} = \\cos\\theta + i\\sin\\theta" />
+      <WriteOnEquation tex="e^{i\theta} = \cos\theta + i\sin\theta" />
       <WhyCallout>
         <p>
-          Multiplication by <Katex tex="e^{i\\theta}" /> rotates without changing length, so the real and imaginary
+          Multiplication by <Katex tex="e^{i\theta}" /> rotates without changing length, so the real and imaginary
           shadows have to be cosine and sine.
         </p>
       </WhyCallout>
