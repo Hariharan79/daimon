@@ -22,8 +22,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-page)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
           <Link href="/" className="font-heading text-xl font-semibold">
-            <span>The Why </span>
-            <span className="text-[var(--accent)]">Axis</span>
+            <span>dai</span>
+            <span className="text-[var(--accent)]">mon</span>
           </Link>
           <nav className="order-3 flex w-full items-center justify-between gap-2 text-xs text-[var(--text-dim)] sm:order-none sm:w-auto sm:justify-start sm:gap-5 sm:text-sm">
             <Link className="hover:text-[var(--text)]" href="/">
@@ -51,7 +51,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
       <main className="flex-1">{children}</main>
       <footer className="border-t border-[var(--border)] px-5 py-6 text-center text-sm text-[var(--text-dim)]">
-        The Why Axis
+        daimon
       </footer>
       <SettingsDrawer open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>

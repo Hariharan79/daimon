@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "The Why Axis",
+  "productName": "daimon",
   "version": "0.1.0",
-  "identifier": "com.hari.whyaxis",
+  "identifier": "com.hari.daimon",
   "build": {
     "frontendDist": "../out",
     "devUrl": "http://localhost:3000",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "The Why Axis",
+        "title": "daimon",
         "width": 1440,
         "height": 900,
         "minWidth": 900,

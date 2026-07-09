@@ -22,12 +22,12 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Run as Mac app
 
-The Why Axis can be packaged as a local macOS `.app` with Tauri. It is intended as a personal tool you can keep in `/Applications`, not an App Store distribution.
+daimon can be packaged as a local macOS `.app` with Tauri. It is intended as a personal tool you can keep in `/Applications`, not an App Store distribution.
 
 The built app lives at:
 
 ```bash
-build/The Why Axis.app
+build/daimon.app
 ```
 
 To rebuild it:

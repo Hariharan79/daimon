@@ -22,7 +22,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Why Axis",
+  title: "daimon",
   description: "A 3Blue1Brown-inspired math learning platform.",
 };
 
