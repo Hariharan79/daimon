@@ -1,55 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# daimon
 
-## Getting Started
+Interactive math lessons in the style of 3Blue1Brown, covering UC Berkeley's Math 53 (multivariable calculus) and UC Irvine's Math 3D (differential equations). Each lesson is a scrollytelling page: the argument unfolds as you scroll, and every scene gives you something to drag, slide, or toggle. Formulas appear only after the idea that produces them.
 
-First, run the development server:
+Built with Next.js (fully static, no backend), a custom 2D canvas engine, React Three Fiber for the 3D scenes, KaTeX for typesetting, and Zustand for state. It also packages as a native macOS app with Tauri v2.
+
+## Lessons
+
+**Math 53: multivariable calculus (9 lessons)**
+
+| # | Lesson | Core idea |
+|---|---|---|
+| 1 | Curves that move | Parametrization decouples shape from traversal; polar cell area `r dr dθ` |
+| 2 | The geometry of multiplication | Dot product = projection; cross product = parallelogram area with a direction |
+| 3 | Slicing surfaces | ∂f/∂x is the slope of a 1D slice; differentiability = "flat when zoomed" |
+| 4 | Why steepest ascent | D_u f = \|∇f\|cosθ is maximized at θ=0 |
+| 5 | The kissing curves | Lagrange multipliers: optimum = level curve tangent to constraint |
+| 6 | Why the stretch factor | The Jacobian determinant is the area of the image parallelogram |
+| 7 | Work along a path | Line integrals as a running dot product; conservative fields imply path independence |
+| 8 | Spin and stretch | Curl as paddlewheel spin; divergence as inflation |
+| 9 | The boundary tells all | Green's, Stokes', and Divergence as one meta-theorem: interior contributions cancel |
+
+**Math 3D: differential equations (9 lessons)**
+
+| # | Lesson | Core idea |
+|---|---|---|
+| 1 | The local rule | A DE is a local rule; slope fields; uniqueness means curves never cross |
+| 2 | Reverse-engineering the product rule | Integrating factors make the left side collapse into (μy)′ |
+| 3 | The phase line | Autonomous systems: read the whole story off a 1D diagram |
+| 4 | Why e^rt | The characteristic equation; complex roots are rotation, which is oscillation |
+| 5 | The spring knows algebra | The discriminant's cases ARE "oozes back vs. overshoots and rings" |
+| 6 | Pushing in rhythm | Resonance as repeated-root logic; sweeping ω builds the amplitude curve live |
+| 7 | Straight lines hidden in the swirl | Eigen-portraits (flagship): linked matrix ⇄ eigenvalues ⇄ phase portrait |
+| 8 | The two worlds | Laplace transforms: calculus becomes algebra in the s-domain |
+| 9 | The coefficient factory | Series solutions: the DE dictates coefficients via recurrence |
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm test         # vitest suite
+pnpm check:katex  # validates every KaTeX prop in the lesson content
+pnpm check:routes # boots the static export and walks every route headlessly
+pnpm build        # static export to out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run as a Mac app
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Run as Mac app
-
-daimon can be packaged as a local macOS `.app` with Tauri. It is intended as a personal tool you can keep in `/Applications`, not an App Store distribution.
-
-The built app lives at:
-
-```bash
-build/daimon.app
-```
-
-To rebuild it:
+daimon packages as a local macOS `.app` with Tauri. It is meant as a personal tool you keep in `/Applications`, not an App Store distribution.
 
 ```bash
 export PATH="$HOME/.cargo/bin:$PATH"
 pnpm tauri build
 ```
 
-The app is unsigned and local. On another machine, macOS Gatekeeper may require right-clicking the app and choosing **Open** the first time it launches.
+The built app lands in `build/daimon.app`. It is unsigned, so on another machine Gatekeeper may require right-clicking the app and choosing **Open** the first time.
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
